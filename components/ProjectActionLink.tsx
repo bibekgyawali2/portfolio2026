@@ -31,7 +31,7 @@ export function ProjectActionLink({
     <motion.a
       href={href}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener"
       whileHover={{ y: -1 }}
       whileTap={{ scale: 0.98 }}
       transition={{ duration: 0.14 }}

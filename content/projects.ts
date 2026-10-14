@@ -21,6 +21,69 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "noveltyaxis",
+    title: "NoveltyAxis: Autonomous Research Idea & Prior Art Discovery Platform",
+    year: "2026",
+    kind: "Research intelligence & AI systems",
+    demo: "https://noveltyaxis.com/",
+    demoLabel: "Live platform (noveltyaxis.com)",
+    cv: [
+      "Architected and deployed an autonomous research intelligence platform serving academics and researchers at noveltyaxis.com.",
+      "Engineered an autonomous multi-hop agent loop in Rust querying arXiv, OpenAlex, Semantic Scholar, and Crossref APIs with deterministic citation verification.",
+      "Built automated pre-submission manuscript auditing with quote-backed issue extraction, reference integrity checking, and SCImago quartile journal recommendations.",
+    ],
+    summary:
+      "Autonomous scholarly research intelligence platform that investigates research ideas, maps literature across open academic registries, and audits pre-submission manuscripts.",
+    lede: "An end-to-end research intelligence platform built in Rust and Next.js that validates novel research ideas against published literature, conducts automated pre-submission paper reviews with line-by-line evidence, and verifies citation integrity without LLM hallucination.",
+    facts: [
+      {
+        term: "Live platform",
+        description: "https://noveltyaxis.com/",
+      },
+      {
+        term: "Architecture",
+        description: "Single native Rust binary serving embedded Next.js static export",
+      },
+      {
+        term: "Literature sources",
+        description: "arXiv, OpenAlex, Semantic Scholar, Crossref",
+      },
+      {
+        term: "Core engines",
+        description: "Prior art mapping, novelty falsification, pre-submission review, citation validation",
+      },
+      {
+        term: "Persistence",
+        description: "PostgreSQL with multi-user workspace isolation and SaaS billing",
+      },
+    ],
+    sections: [
+      {
+        heading: "Background & Research Problem",
+        body: [
+          "Academic researchers, doctoral candidates, and R&D engineers frequently spend months developing a hypothesis only to discover late in peer review that closely related prior art already exists, or face desk rejections due to missed literature, flawed reference lists, or unsubstantiated claims. Conventional generative AI tools exacerbate these risks by hallucinating citations, inventing publication volumes, and offering falsely reassuring verdicts that fail under standard academic scrutiny.",
+          "NoveltyAxis was designed to provide checkable, evidence-backed research assessments before authors invest significant time or submit papers to peer-reviewed venues. The live platform is available at [noveltyaxis.com](https://noveltyaxis.com/), delivering verifiable research intelligence without relying on ungrounded language model intuition.",
+        ],
+      },
+      {
+        heading: "Core Capabilities & Evidence Ledger",
+        body: [
+          "The platform delivers three specialized research verification workflows: an autonomous *Idea Check* that investigates published literature, an automated pre-submission *Paper Review*, and a deterministic *Reference Checker*.",
+          "The *Idea Check* workflow formalizes raw hypotheses into structured research questions, constructs multi-hop queries across arXiv, OpenAlex, Semantic Scholar, and Crossref, and rigorously tests for overlap. Unlike standard summarizers, every claim labelled as evidence must quote a retrieved paper verbatim, and the system actively seeks to disprove the user's premise to reveal latent confounding factors and genuine research gaps.",
+          "The pre-submission *Paper Review* evaluates unpublished draft manuscripts. It extracts actionable improvements paired directly with line quotes from the draft, performs dual independent reviewer rubric scoring, and maps prospective publication venues against SCImago Journal Rank (SJR) quartiles (Q1 to unranked).",
+          "The standalone *Reference Checker* validates bibliography entries against public DOIs and registry records in Crossref, OpenAlex, and arXiv. It flags retracted papers, non-existent DOIs, and discrepant author lists deterministically without invoking language models, eliminating hallucination entirely.",
+        ],
+      },
+      {
+        heading: "Systems Engineering & Full-Stack Implementation",
+        body: [
+          "To ensure minimal hosting footprint and low operational latency, the entire backend is compiled into a single self-contained native binary written in Rust. The Rust runtime manages multi-phase asynchronous agent loops, literature rate limits, token budgets, PostgreSQL persistence, and session authentication.",
+          "The web interface is built with Next.js and TypeScript, styled with Tailwind CSS, and compiled to an optimized static export served directly by the Rust web server. This unified architecture enables seamless switching between hosted SaaS execution at [noveltyaxis.com](https://noveltyaxis.com/) and offline local CLI investigations using local model endpoints.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "ventilator",
     title: "Low-cost automated ventilator",
     year: "2021",

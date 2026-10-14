@@ -75,7 +75,7 @@ export const experience = {
 export const skills = [
   {
     term: "Languages",
-    description: "Python, C/C++, Dart, TypeScript, Java",
+    description: "Python, Rust, C/C++, Dart, TypeScript, Java",
   },
   {
     term: "Machine Learning & AI",
@@ -89,7 +89,7 @@ export const skills = [
   },
   {
     term: "Frameworks & Cloud",
-    description: "Flutter, Node.js, PostgreSQL, Docker, AWS, Git, GitHub Actions",
+    description: "Next.js, Flutter, Node.js, PostgreSQL, Docker, AWS, Git, GitHub Actions",
   },
 ];
 

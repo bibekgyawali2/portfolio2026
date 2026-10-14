@@ -1,3 +1,5 @@
+import { emphasize } from "./emphasize";
+
 export function ProjectBody({
   sections,
 }: {
@@ -18,7 +20,7 @@ export function ProjectBody({
               key={i}
               className="mb-4.5 last:mb-0 text-ink-soft text-[0.9375rem] leading-[1.65] tracking-[-0.008em]"
             >
-              {text}
+              {emphasize(text)}
             </p>
           ))}
         </section>

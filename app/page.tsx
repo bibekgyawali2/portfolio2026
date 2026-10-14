@@ -216,6 +216,14 @@ export default function Home() {
               when={project.year}
               title={project.title}
               href={`/projects/${project.slug}`}
+              where={
+                project.demo
+                  ? project.demo.includes("noveltyaxis.com")
+                    ? "noveltyaxis.com"
+                    : (project.demoLabel || project.demo.replace(/^https?:\/\//, "").replace(/\/$/, ""))
+                  : undefined
+              }
+              whereHref={project.demo}
               body={[project.summary]}
             />
           ))}

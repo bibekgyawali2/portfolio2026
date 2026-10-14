@@ -32,6 +32,11 @@ export const site = {
     "Kingsoft",
     "Time Series Forecasting",
     "Electronics Engineering",
+    "NoveltyAxis",
+    "Research Idea Checker",
+    "Prior Art Discovery",
+    "Academic Paper Review",
+    "Citation Checker",
   ],
 };
 
@@ -224,7 +229,12 @@ export function createProjectSchema(project: Project) {
       ...project.facts.map((fact) => fact.description),
     ].join(", "),
     ...(project.repo ? { codeRepository: project.repo } : {}),
-    ...(project.demo ? { installUrl: project.demo } : {}),
+    ...(project.demo
+      ? {
+          installUrl: project.demo,
+          sameAs: project.demo,
+        }
+      : {}),
   };
 
   if (isSoftware) {
@@ -233,6 +243,8 @@ export function createProjectSchema(project: Project) {
       applicationCategory:
         project.kind === "Civic technology"
           ? "GovernmentApplication"
+          : project.kind.includes("Research")
+          ? "ResearchApplication"
           : "BusinessApplication",
       operatingSystem: "Android, iOS, Web",
     };

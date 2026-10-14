@@ -59,7 +59,7 @@ export function Entry({
                   <a
                     href={whereHref}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener"
                     className="text-inherit no-underline border-b border-rule hover:border-accent hover:text-accent transition-colors duration-140 inline-flex items-center gap-1 group/where"
                   >
                     <span>{where}</span>
