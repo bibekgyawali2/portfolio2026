@@ -7,6 +7,7 @@ import {
   CpuIcon,
   ExternalLinkIcon,
   GithubIcon,
+  GlobeIcon,
   GraduationCapIcon,
   LinkedinIcon,
   MailIcon,
@@ -18,7 +19,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { CertificationCard } from "@/components/CertificationCard";
 import { CopyEmail } from "@/components/CopyEmail";
-import { certifications, credentials, education, experience, identity, referees, skills } from "@/content/profile";
+import { certifications, credentials, education, experience, identity, languages, publications, referees, skills } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
@@ -183,6 +184,24 @@ export default function Home() {
         </Section>
       </MotionFadeIn>
 
+      <MotionFadeIn delay={0.15}>
+        <Section
+          title="Publications"
+          icon={<CpuIcon className="w-4 h-4 text-icon-research" />}
+        >
+          {publications.map((pub) => (
+            <Entry
+              key={pub.title}
+              when={pub.year}
+              title={pub.title}
+              where={`${pub.venue} · ${pub.status}`}
+              whereHref={pub.href}
+              body={[pub.authors]}
+            />
+          ))}
+        </Section>
+      </MotionFadeIn>
+
       <MotionFadeIn delay={0.18}>
         <Section
           title="Professional experience"
@@ -249,6 +268,15 @@ export default function Home() {
               <CertificationCard key={cert.title} cert={cert} />
             ))}
           </ul>
+        </Section>
+      </MotionFadeIn>
+
+      <MotionFadeIn delay={0.4}>
+        <Section
+          title="Languages"
+          icon={<GlobeIcon className="w-4 h-4 text-icon-skills" />}
+        >
+          <DataList items={languages} />
         </Section>
       </MotionFadeIn>
 

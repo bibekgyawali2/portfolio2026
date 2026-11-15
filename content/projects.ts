@@ -28,9 +28,11 @@ export const projects: Project[] = [
     demo: "https://noveltyaxis.com/",
     demoLabel: "Live platform (noveltyaxis.com)",
     cv: [
-      "Architected and deployed an autonomous research intelligence platform serving academics and researchers at noveltyaxis.com.",
-      "Engineered an autonomous multi-hop agent loop in Rust querying arXiv, OpenAlex, Semantic Scholar, and Crossref APIs with deterministic citation verification.",
-      "Built automated pre-submission manuscript auditing with quote-backed issue extraction, reference integrity checking, and SCImago quartile journal recommendations.",
+      "Built and deployed [noveltyaxis.com](https://noveltyaxis.com/), a web platform that checks whether a research idea has already been published and reviews draft papers before submission; rewrote the backend from Python to Rust.",
+      "Designed an AI agent that decides its next step (search, read, verify or refine) by how much it expects to learn, looks for evidence against the idea, and stops once new steps add little.",
+      "Prevented fabricated citations: every quote is checked word for word against the source paper, and final reports are assembled from verified records rather than written by the model.",
+      "Created TPAD, a benchmark that tests whether AI agents can recognize already-published ideas by hiding all papers released after a cutoff date; built a 26-item dataset and an automatic scoring pipeline.",
+      "Added a paper-review mode that lists each mistake with a quote and a suggested fix, flags invented or retracted references, and produces two independent reviewer reports.",
     ],
     summary:
       "Autonomous scholarly research intelligence platform that investigates research ideas, maps literature across open academic registries, and audits pre-submission manuscripts.",
@@ -41,8 +43,16 @@ export const projects: Project[] = [
         description: "https://noveltyaxis.com/",
       },
       {
+        term: "Stack",
+        description: "Rust, Axum, Python, TypeScript, Next.js, PostgreSQL, Docker, AWS",
+      },
+      {
         term: "Architecture",
         description: "Single native Rust binary serving embedded Next.js static export",
+      },
+      {
+        term: "Benchmark",
+        description: "TPAD: 26-item temporally held-out prior-art detection dataset with automatic scoring",
       },
       {
         term: "Literature sources",
@@ -79,6 +89,14 @@ export const projects: Project[] = [
         body: [
           "To ensure minimal hosting footprint and low operational latency, the entire backend is compiled into a single self-contained native binary written in Rust. The Rust runtime manages multi-phase asynchronous agent loops, literature rate limits, token budgets, PostgreSQL persistence, and session authentication.",
           "The web interface is built with Next.js and TypeScript, styled with Tailwind CSS, and compiled to an optimized static export served directly by the Rust web server. This unified architecture enables seamless switching between hosted SaaS execution at [noveltyaxis.com](https://noveltyaxis.com/) and offline local CLI investigations using local model endpoints.",
+          "The backend was originally written in Python and later rewritten in Rust on Axum.",
+        ],
+      },
+      {
+        heading: "Agent Design & Evaluation",
+        body: [
+          "The investigation agent chooses its next action (search, read, verify or refine) by how much it expects to learn from it, deliberately looks for evidence against the idea, and stops once further steps add little new information.",
+          "To measure whether agents can actually recognize already-published ideas, I built *TPAD*, a benchmark that hides every paper released after a cutoff date and asks the agent to rediscover the held-out work. It ships with a 26-item dataset and an automatic scoring pipeline.",
         ],
       },
     ],
@@ -91,9 +109,8 @@ export const projects: Project[] = [
     grade: "76/100",
     repo: "",
     cv: [
-      "Prototyped a closed-loop ventilator with Arduino PID pressure control.",
-      "Integrated differential pressure and SpO₂ sensors for real-time feedback.",
-      "Built a patient monitoring interface with live waveform telemetry.",
+      "Designed and prototyped a closed-loop ventilator, implementing PID control in embedded C on Arduino to regulate tidal volume and airway pressure, compensating for the non-linear response of the bag-valve actuator.",
+      "Integrated a MAX30100 pulse oximeter, MPX5010 pressure sensor and LM35 temperature sensor over I²C and analogue interfaces for real-time SpO₂, heart rate and lung pressure monitoring.",
     ],
     summary:
       "A closed-loop bag-valve mask ventilator with real-time airway pressure regulation and live patient waveform telemetry.",
@@ -130,26 +147,44 @@ export const projects: Project[] = [
     year: "2023",
     kind: "Civic technology",
     summary:
-      "Municipal civic service mobile ecosystem deployed for Kathmandu Metropolitan City, serving 100,000+ citizens with digital recommendations and grievance dispatch.",
-    lede: "Architected and engineered civic technology mobile applications for Kathmandu Metropolitan City, digitizing municipal recommendations, grievance reporting, and citizen verification workflows.",
+      "Official Kathmandu Metropolitan City app giving residents digital access to municipal services, with 10,000+ downloads and a 4.1 rating on Google Play.",
+    lede: "Co-developed the official Kathmandu Metropolitan City app, digitizing household-verified registration, tax and fee payment, grievance reporting and ward recommendation letters.",
     facts: [
-      { term: "Platform", description: "Flutter (Android & iOS), Node.js, PostgreSQL" },
-      { term: "Scale", description: "100,000+ registered citizens across 32 wards" },
+      { term: "Platform", description: "Flutter, Dart, REST APIs, payment gateway integration" },
+      { term: "Reach", description: "10,000+ downloads, 400+ reviews, 4.1 rating on Google Play" },
       { term: "Organization", description: "SmartPalika / CellApp, Kathmandu" },
       {
         term: "Key modules",
-        description: "eSifaris (digital recommendations), Hello Mayor (grievances), ward services",
+        description: "Household-number registration, tax payment, Hello Mayor / Jana Gunaso (complaints), eSifaris (signed recommendation letters)",
       },
       { term: "Deployment", description: "Google Play Store" },
     ],
     demo: "https://play.google.com/store/search?q=kathmandu+metropolitan+city&c=apps&hl=en",
     demoLabel: "View on Google Play",
     cv: [
-      "Engineered the official citizen services mobile platform for Kathmandu Metropolitan City, scaling to over 100,000 citizens across 32 municipal wards.",
-      "Implemented digital municipal recommendation workflows (eSifaris) and automated grievance routing to local ward officers, reducing turnaround times from days to hours.",
-      "Optimized rendering and payload serialization for low-bandwidth cellular networks and varied Android device specifications.",
+      "Co-developed the official Kathmandu Metropolitan City app, which gives residents digital access to municipal services and reached 10,000+ downloads, 400+ reviews and a 4.1 rating on Google Play.",
+      "Implemented registration by household number, linking resident accounts to municipal household records so only verified residents can use ward services.",
+      "Integrated payment gateways and the city's official tax-payment service, so residents can pay municipal taxes and fees in the app.",
+      "Developed \"Hello Mayor, Jana Gunaso\", a channel for citizens to file complaints with the city and track them.",
+      "Implemented eSifaris, digitally signed recommendation letters that replace in-person ward-office visits.",
     ],
-    sections: [],
+    sections: [
+      {
+        heading: "Overview",
+        body: [
+          "Built at CellApp / SmartPalika, the official Kathmandu Metropolitan City app gives residents digital access to municipal services. It has reached 10,000+ downloads, 400+ reviews and a 4.1 rating on Google Play.",
+        ],
+      },
+      {
+        heading: "What I built",
+        body: [
+          "*Verified registration.* Residents register by household number, which links their account to the city's household records so only verified residents can use ward services.",
+          "*Payments.* Payment gateways and the city's official tax-payment service are integrated, so residents can pay municipal taxes and fees in the app.",
+          "*Hello Mayor, Jana Gunaso.* A channel for citizens to file complaints with the city and track their progress.",
+          "*eSifaris.* Digitally signed recommendation letters that replace in-person visits to the ward office.",
+        ],
+      },
+    ],
   },
   {
     slug: "nepse-forecasting",

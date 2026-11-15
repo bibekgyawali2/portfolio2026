@@ -8,7 +8,7 @@ export const site = {
   /** Shown as the browser tab title on the front page, and in search results. */
   title: `${identity.name} | Electronics Engineer, Kathmandu`,
   description:
-    "Bibek Gyawali is an Electronics and Communication Engineer from Kathmandu, Nepal, specializing in embedded systems,software engineering, and applied machine learning.",
+    "Bibek Gyawali is an Electronics and Communication Engineer from Kathmandu, Nepal, specializing in embedded systems, software engineering, and applied machine learning.",
   locale: "en_US",
   keywords: [
     "Bibek Gyawali",
@@ -116,7 +116,11 @@ export const personSchema = {
     "Machine Learning",
     "PyTorch",
     "Flutter",
+    "Django",
+    "React",
+    "Rust",
     "Biomedical Instrumentation",
+    "Automatic Speech Recognition",
   ],
   sameAs: [
     ...identity.links.map((link) => link.href),
@@ -163,7 +167,7 @@ export const profilePageSchema = {
     height: "630",
   },
   dateCreated: "2024-01-01",
-  dateModified: "2026-09-22",
+  dateModified: "2026-11-15",
 };
 
 /** Combined Schema.org @graph for Root Layout */
