@@ -61,24 +61,9 @@ const record = [
   },
 ].filter((item) => item.description);
 
-const research = projects.filter(
-  (p) => p.kind === "Undergraduate thesis" || p.kind === "Research project"
-);
 const engineeringAndMl = projects.filter(
   (p) => p.kind !== "Undergraduate thesis" && p.kind !== "Research project"
 );
-
-function provenance(project: (typeof projects)[number]) {
-  return [
-    project.kind,
-    // project.grade && `assessed ${project.grade}`,
-    project.kind === "Undergraduate thesis" &&
-    credentials.supervisor &&
-    `supervised by ${credentials.supervisor}`,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-}
 
 function renderLinkIcon(label: string) {
   const norm = label.toLowerCase();
@@ -163,24 +148,6 @@ export default function Home() {
               <DataList items={record} />
             </div>
           )}
-        </Section>
-      </MotionFadeIn>
-
-      <MotionFadeIn delay={0.12}>
-        <Section
-          title="Research"
-          icon={<CpuIcon className="w-4 h-4 text-icon-research" />}
-        >
-          {research.map((project) => (
-            <Entry
-              key={project.slug}
-              when={project.year}
-              title={project.title}
-              href={`/projects/${project.slug}`}
-              where={provenance(project)}
-              body={project.cv ?? [project.summary]}
-            />
-          ))}
         </Section>
       </MotionFadeIn>
 

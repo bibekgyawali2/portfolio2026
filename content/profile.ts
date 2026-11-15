@@ -20,8 +20,8 @@ export const identity = {
 export const credentials = {
   gpa: "",
   gradingScale: "",
-  englishTest: "IELTS Academic, Overall Band 7.0",
-  englishTestDate: "2026",
+  englishTest: "",
+  englishTestDate: "",
   gre: "",
   greDate: "",
   supervisor: "",
@@ -35,7 +35,7 @@ export const nav = [
 
 export const education = [
   {
-    period: "2017–2025",
+    period: "2018–2023",
     degree: "B.E. Electronics and Communication Engineering",
     institution: "Tribhuvan University, Kathmandu",
     note: "Relevant coursework: Digital Signal Processing, Control Systems, Microprocessor and Embedded Systems, Probability and Statistics, Instrumentation Systems.",
@@ -111,21 +111,21 @@ export const certifications: Certification[] = [
     title: "Frogtoberfest 2026 Hackathon: Top 5 Team",
     issuer: "Leapfrog Open Source",
     year: "2026",
-    logo: "",
+    logo: "/logos/leapfrog.png",
     href: "https://drive.google.com/file/d/1wiLpL9T0wBudc2poq4hpaQK66zY3QbMN/view?usp=sharing",
   },
   {
     title: "AMD Developer Hackathon: ACT III",
     issuer: "lablab.ai",
     year: "2026",
-    logo: "",
+    logo: "/logos/amd.svg",
     href: "https://lablab.build/u/@gyawalibibek0262697/ai-hackathons/amd-developer-hackathon-act-iii/certificate",
   },
   {
     title: "Vultr: Agent Rush Hackathon",
     issuer: "lablab.ai",
     year: "2026",
-    logo: "",
+    logo: "/logos/vultr.png",
     href: "https://lablab.build/u/@gyawalibibek0262697/ai-hackathons/vultr-hackathon/certificate",
   },
   {
