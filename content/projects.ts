@@ -30,8 +30,8 @@ export const projects: Project[] = [
     cv: [
       "Built and deployed [noveltyaxis.com](https://noveltyaxis.com/), a web platform that checks whether a research idea has already been published and reviews draft papers before submission; rewrote the backend from Python to Rust.",
       "Designed an AI agent that decides its next step (search, read, verify or refine) by how much it expects to learn, looks for evidence against the idea, and stops once new steps add little.",
-      "Prevented fabricated citations: every quote is checked word for word against the source paper, and final reports are assembled from verified records rather than written by the model.",
-      "Created TPAD, a benchmark that tests whether AI agents can recognize already-published ideas by hiding all papers released after a cutoff date; built a 26-item dataset and an automatic scoring pipeline.",
+      "Guarded against fabricated citations: every quote is checked word for word against the source paper, and final reports are assembled from verified records rather than written by the model.",
+      "Created a 26-item pilot benchmark that tests whether AI agents can recognize already-published ideas by hiding all papers released after a cutoff date, with an automatic scoring pipeline.",
       "Added a paper-review mode that lists each mistake with a quote and a suggested fix, flags invented or retracted references, and produces two independent reviewer reports.",
     ],
     summary:
@@ -52,7 +52,7 @@ export const projects: Project[] = [
       },
       {
         term: "Benchmark",
-        description: "TPAD: 26-item temporally held-out prior-art detection dataset with automatic scoring",
+        description: "TPAD: 26-item pilot benchmark for temporally held-out prior-art detection, with automatic scoring",
       },
       {
         term: "Literature sources",
@@ -96,7 +96,7 @@ export const projects: Project[] = [
         heading: "Agent Design & Evaluation",
         body: [
           "The investigation agent chooses its next action (search, read, verify or refine) by how much it expects to learn from it, deliberately looks for evidence against the idea, and stops once further steps add little new information.",
-          "To measure whether agents can actually recognize already-published ideas, I built *TPAD*, a benchmark that hides every paper released after a cutoff date and asks the agent to rediscover the held-out work. It ships with a 26-item dataset and an automatic scoring pipeline.",
+          "To measure whether agents can actually recognize already-published ideas, I built *TPAD*, a benchmark that hides every paper released after a cutoff date and asks the agent to rediscover the held-out work. It ships with a 26-item pilot dataset and an automatic scoring pipeline.",
         ],
       },
     ],
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     slug: "ventilator",
     title: "Low-cost automated ventilator",
     year: "2021",
-    kind: "Undergraduate thesis",
+    kind: "BE final-year project",
     grade: "76/100",
     repo: "",
     cv: [

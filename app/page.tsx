@@ -62,7 +62,7 @@ const record = [
 ].filter((item) => item.description);
 
 const engineeringAndMl = projects.filter(
-  (p) => p.kind !== "Undergraduate thesis" && p.kind !== "Research project"
+  (p) => p.kind !== "BE final-year project" && p.kind !== "Research project"
 );
 
 function renderLinkIcon(label: string) {

@@ -5,7 +5,7 @@
 export const identity = {
   name: "Bibek Gyawali",
   summary:
-    "Electronics and Communication Engineering graduate, Tribhuvan University. Embedded control, instrumentation and signal processing, with three years building production software.",
+    "Electronics and communication engineer researching efficient computing for machine learning. Four manuscripts in 2026, one as first author. Software engineer in industry, with municipal apps rolled out to 15+ local governments and a retail platform deployed to 1,000+ businesses in Nepal.",
   location: "Kathmandu, Nepal",
   email: "gyawali.b@outlook.com",
   links: [
@@ -48,29 +48,39 @@ export const experience = {
     {
       period: "Dec 2025 – present",
       role: "Software Engineer",
-      institution: "Kingsoft, Kathmandu",
+      institution: "Kingsoft Tech Pvt. Ltd., Kathmandu",
       institutionHref: "https://www.linkedin.com/company/kingsoft-tech/",
       logo: "/logos/kingsoft.png",
       body: [
-        "Built and shipped full-stack features across the Django backend, React web app and Flutter mobile app, taking each from API to release on web, iOS and Android.",
-        "Profiled slow Django REST API endpoints and sped them up by tuning database queries, caching repeated responses and trimming response payloads.",
-        "Restructured the Flutter app into self-contained feature modules using the BLoC pattern, separating UI from business logic so each feature can be built and tested on its own.",
-        "Set up GitHub Actions CI/CD to run unit and integration tests and ship iOS and Android releases automatically.",
-        "Reviewed teammates' code and worked with product, design and QA to scope features and fix production issues across web and mobile releases.",
+        "Built features across the Django backend, React web app and Flutter mobile app.",
+        "Sped up slow Django REST API endpoints with query tuning, caching and smaller payloads.",
+        "Structured the Flutter app into feature modules, separating UI, business logic and data access.",
+        "Set up GitHub Actions CI/CD pipelines that run tests and automate iOS and Android releases.",
       ],
       note: "",
     },
     {
-      period: "Nov 2022 – Mar 2024",
+      period: "Mar 2024 – Nov 2025",
+      role: "Independent Researcher",
+      institution: "With S. Katwal and co-authors, Kathmandu",
+      institutionHref: "",
+      logo: "",
+      body: [
+        "Researched Nepali tokenization (marginal-utility BPE vocabularies) and DRAM refresh, leading to the 2026 manuscripts.",
+      ],
+      note: "",
+    },
+    {
+      period: "Nov 2022 – Feb 2024",
       role: "Mobile Application Developer",
       institution: "CellApp / SmartPalika, Kathmandu",
       institutionHref: "https://www.linkedin.com/company/smartpalika/",
       logo: "/logos/cellapp.png",
       body: [
-        "Built and rolled out municipal service apps adopted by 15+ local governments across Nepal, and presented them to municipal officials during rollout.",
-        "Developed Kirana Pasal, a SaaS platform for inventory, billing and analytics used by 1,000+ retail businesses, and Narmin Calendar, a scheduling tool for rural local governments.",
-        "Integrated payment gateways so users could pay inside the apps, and published and maintained all apps on the Google Play Store and Apple App Store.",
-        "Added offline storage in Flutter (Hive, sqflite) alongside a Dio networking layer, so apps kept working on the unreliable networks common in rural municipalities.",
+        "Rolled out municipal service apps to 15+ local governments across Nepal, including the official Kathmandu Metropolitan City app.",
+        "Developed Kirana Pasal, a SaaS retail platform for inventory, billing and analytics deployed to 1,000+ businesses, and Narmin Calendar, a scheduling tool for rural local governments.",
+        "Added local database storage in Flutter so apps kept working offline on unreliable rural networks.",
+        "Managed releases of all apps to the Google Play Store and Apple App Store.",
       ],
       note: "",
     },
@@ -83,14 +93,14 @@ export const skills = [
     description: "Python, Rust, C/C++, Dart, JavaScript/TypeScript",
   },
   {
-    term: "Machine Learning & AI",
+    term: "ML & Deep Learning",
     description:
-      "PyTorch, scikit-learn, NumPy, Pandas, Matplotlib, Keras",
+      "PyTorch, TensorFlow/Keras, Hugging Face, scikit-learn, NumPy, pandas, Matplotlib",
   },
   {
-    term: "Embedded & Hardware",
+    term: "Embedded & Control",
     description:
-      "Arduino (embedded C/C++), PID control, sensor integration (I²C, analogue)",
+      "Arduino (embedded C/C++), PID control",
   },
   {
     term: "Frameworks & Tools",
@@ -130,7 +140,7 @@ export const certifications: Certification[] = [
   },
   {
     title: "Award of Excellence",
-    issuer: "CellApp / SmartPalika",
+    issuer: "CellApp",
     year: "2023",
     logo: "/logos/smartpalika.png",
     href: "https://photos.app.goo.gl/HtS4yb6dif8EADu28",
@@ -156,23 +166,30 @@ export type Publication = {
 export const publications: Publication[] = [
   {
     year: "2026",
-    title: "Efficiency Over Scale: A Lightweight Approach to Nepali Automatic Speech Recognition",
-    authors: "Parajuli, S., Katwal, S., Poudyal, S., Shakya, S., *Gyawali, B.*",
-    venue: "International Journal on Engineering Technology (InJET), Vol. 4, No. 1",
-    status: "Accepted, in press",
+    title: "When is prediction worth its cost? Adaptive request routing for large language model inference",
+    authors: "*Gyawali, B.*, & Katwal, S.",
+    venue: "Proceedings of the 19th IOE Graduate Conference, Institute of Engineering, Tribhuvan University",
+    status: "In press · presented November 27, 2026, Pokhara",
+    href: "https://ioegc.ioepas.edu.np/19ioegc/verify/IOE19-PART--79BF-BB72-7E8B",
   },
   {
     year: "2026",
-    title: "Where Should a Small Code Model Put Its Summaries? A Controlled Study of Scope-Aligned Summary Tokens Retrofitted onto Gemma 4 E2B",
-    authors: "Katwal, S., *Gyawali, B.*",
-    venue: "Google DeepMind Gemma 4 Developer Agent Paper Track (Kaggle)",
-    status: "Research writeup",
-    href: "https://doi.org/10.34740/kaggle/w/122709",
+    title: "Efficiency over scale: A lightweight approach to Nepali automatic speech recognition",
+    authors: "Parajuli, S., Katwal, S., Poudyal, S., Shakya, S., & *Gyawali, B.*",
+    venue: "International Journal on Engineering Technology (InJET), 4(1)",
+    status: "In press",
   },
   {
     year: "2026",
-    title: "Racing Versus Routing for Hiding DRAM Refresh Stalls with Cross-Channel Replicas",
-    authors: "Katwal, S., Parajuli, S., Shrestha, S., *Gyawali, B.*",
+    title: "Marginal-utility akshara inventories for Nepali BPE under a fixed vocabulary budget",
+    authors: "Katwal, S., *Gyawali, B.*, Gyawali, N., Poudel, P., & Parajuli, S.",
+    venue: "Proceedings of AICTC-2027 (Springer)",
+    status: "In press · accepted for oral presentation",
+  },
+  {
+    year: "2026",
+    title: "Racing versus routing for hiding DRAM refresh stalls with cross-channel replicas",
+    authors: "Katwal, S., *Gyawali, B.*, Parajuli, S., & Shrestha, S.",
     venue: "Integration, the VLSI Journal (Elsevier)",
     status: "Under review · preprint on SSRN",
     href: "https://doi.org/10.2139/ssrn.7537683",
@@ -180,7 +197,7 @@ export const publications: Publication[] = [
 ];
 
 export const languages = [
-  { term: "English", description: "Professional proficiency" },
+  { term: "English", description: "IELTS Academic (2026): 7.0 overall (Listening 7.5, Reading 7.0, Writing 6.0, Speaking 6.5)" },
   { term: "Nepali", description: "Native" },
 ];
 

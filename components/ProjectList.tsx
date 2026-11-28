@@ -29,18 +29,18 @@ export function ProjectList({
               <p className="mt-1.5 mb-0 text-ink-soft text-[0.9375rem] leading-[1.6] tracking-[-0.008em] max-w-[36rem] text-pretty">
                 {project.summary}
               </p>
-              {project.kind === "Undergraduate thesis" ? (
+              {project.kind === "BE final-year project" ? (
                 <div className="mt-2 md:hidden">
                   <span className="font-mono text-[0.6875rem] text-ink-faint tracking-[0.04em] uppercase border border-rule/70 px-1.5 py-0.5 rounded-[3px] inline-block">
-                    Undergraduate thesis
+                    BE final-year project
                   </span>
                 </div>
               ) : null}
             </span>
             <div className="flex items-center gap-2.5 max-md:hidden shrink-0 pt-0.5">
-              {project.kind === "Undergraduate thesis" ? (
+              {project.kind === "BE final-year project" ? (
                 <span className="font-mono text-[0.6875rem] text-ink-faint tracking-[0.04em] uppercase border border-rule/70 px-1.5 py-0.5 rounded-[3px] text-right whitespace-nowrap">
-                  Undergraduate thesis
+                  BE final-year project
                 </span>
               ) : null}
               <span

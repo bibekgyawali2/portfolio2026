@@ -6,9 +6,9 @@ export const site = {
   url: "https://bibekgyawali.com.np",
   name: identity.name,
   /** Shown as the browser tab title on the front page, and in search results. */
-  title: `${identity.name} | Electronics Engineer, Kathmandu`,
+  title: `${identity.name} | Efficient Computing Research & Software Engineering, Kathmandu`,
   description:
-    "Bibek Gyawali is an Electronics and Communication Engineer from Kathmandu, Nepal, specializing in embedded systems, software engineering, and applied machine learning.",
+    "Bibek Gyawali is an Electronics and Communication Engineer from Kathmandu, Nepal, researching efficient computing for machine learning (LLM inference serving, memory systems and low-resource language technology) alongside industry software engineering.",
   locale: "en_US",
   keywords: [
     "Bibek Gyawali",
@@ -37,6 +37,11 @@ export const site = {
     "Prior Art Discovery",
     "Academic Paper Review",
     "Citation Checker",
+    "LLM Inference",
+    "Request Routing",
+    "DRAM Refresh",
+    "Nepali Speech Recognition",
+    "Nepali Tokenization",
   ],
 };
 
@@ -79,7 +84,7 @@ export const personSchema = {
   worksFor: [
     {
       "@type": "Organization",
-      name: "Kingsoft",
+      name: "Kingsoft Tech Pvt. Ltd.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kathmandu",
@@ -167,7 +172,7 @@ export const profilePageSchema = {
     height: "630",
   },
   dateCreated: "2024-01-01",
-  dateModified: "2026-11-15",
+  dateModified: "2026-11-28",
 };
 
 /** Combined Schema.org @graph for Root Layout */
@@ -204,7 +209,7 @@ export function createBreadcrumbSchema(
 /** Generates detailed CreativeWork/SoftwareApplication schema for a project */
 export function createProjectSchema(project: Project) {
   const isSoftware =
-    project.kind !== "Undergraduate thesis" &&
+    project.kind !== "BE final-year project" &&
     project.kind !== "Research project";
 
   const base = {
