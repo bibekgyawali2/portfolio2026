@@ -5,7 +5,7 @@
 export const identity = {
   name: "Bibek Gyawali",
   summary:
-    "Electronics and communication engineer researching efficient computing for machine learning. Four manuscripts in 2026, one as first author. Software engineer in industry, with municipal apps rolled out to 15+ local governments and a retail platform deployed to 1,000+ businesses in Nepal.",
+    "Electronics and Communication Engineering graduate from Tribhuvan University, working as a software engineer at Kingsoft Tech in Kathmandu. Alongside work, I've been getting into research on making machine learning systems more efficient, mainly how LLM requests are served and how memory systems handle latency, and I'm preparing to apply for graduate study to build a stronger research foundation.",
   location: "Kathmandu, Nepal",
   email: "gyawali.b@outlook.com",
   links: [
@@ -25,10 +25,6 @@ export const researchInterests = [
   {
     term: "LLM inference serving",
     description: "Deciding when cost prediction pays off, and routing requests by cost and quality.",
-  },
-  {
-    term: "Low-resource language technology",
-    description: "Small speech and tokenization models for languages such as Nepali that run on limited compute.",
   },
 ];
 
@@ -131,41 +127,37 @@ export type Certification = {
   href?: string;
 };
 
-export const certifications: Certification[] = [
+export const hackathons: Certification[] = [
   {
-    title: "Frogtoberfest 2026 Hackathon: Top 5 Team",
-    issuer: "Leapfrog Open Source",
+    title: "Frogtoberfest 2026: Top 5 Team",
+    issuer: "Leapfrog Open Source · AI and open-source project",
     year: "2026",
     logo: "/logos/leapfrog.png",
     href: "https://drive.google.com/file/d/1wiLpL9T0wBudc2poq4hpaQK66zY3QbMN/view?usp=sharing",
   },
   {
     title: "AMD Developer Hackathon: ACT III",
-    issuer: "lablab.ai",
+    issuer: "lablab.ai · Qwen3-based submission",
     year: "2026",
     logo: "/logos/amd.svg",
     href: "https://lablab.build/u/@gyawalibibek0262697/ai-hackathons/amd-developer-hackathon-act-iii/certificate",
   },
   {
     title: "Vultr: Agent Rush Hackathon",
-    issuer: "lablab.ai",
+    issuer: "lablab.ai · Vultr-based agent submission",
     year: "2026",
     logo: "/logos/vultr.png",
     href: "https://lablab.build/u/@gyawalibibek0262697/ai-hackathons/vultr-hackathon/certificate",
   },
+];
+
+export const certifications: Certification[] = [
   {
     title: "Award of Excellence",
     issuer: "CellApp",
     year: "2023",
     logo: "/logos/smartpalika.png",
     href: "https://photos.app.goo.gl/HtS4yb6dif8EADu28",
-  },
-  {
-    title: "Supervised Machine Learning: Regression and Classification",
-    issuer: "DeepLearning.AI",
-    year: "2023",
-    logo: "/logos/deeplearning-ai.png",
-    href: "https://www.coursera.org/account/accomplishments/verify/ENQCHQ9R2U39",
   },
 ];
 

@@ -6,9 +6,9 @@ export const site = {
   url: "https://bibekgyawali.com.np",
   name: identity.name,
   /** Shown as the browser tab title on the front page, and in search results. */
-  title: `${identity.name} | Efficient Computing Research & Software Engineering, Kathmandu`,
+  title: `${identity.name} | Electronics & Communication Engineering Graduate, Kathmandu`,
   description:
-    "Bibek Gyawali is an Electronics and Communication Engineer from Kathmandu, Nepal, researching efficient computing for machine learning (LLM inference serving, memory systems and low-resource language technology) alongside industry software engineering.",
+    "Bibek Gyawali is an Electronics and Communication Engineering graduate from Tribhuvan University and a software engineer in Kathmandu, Nepal, interested in research on efficient machine learning systems.",
   locale: "en_US",
   keywords: [
     "Bibek Gyawali",

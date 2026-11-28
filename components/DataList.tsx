@@ -6,7 +6,7 @@ export function DataList({ items }: { items: Item[] }) {
       {items.map((item, i) => (
         <div
           key={i}
-          className="grid grid-cols-[10.5rem_1fr] gap-x-10 sm:gap-x-11 items-baseline py-1 transition-colors duration-120 group max-sm:grid-cols-1 max-sm:gap-y-1 max-sm:py-1.5"
+          className="grid grid-cols-[10.5rem_1fr] gap-x-7 items-baseline py-1 transition-colors duration-120 group max-sm:grid-cols-1 max-sm:gap-y-1 max-sm:py-1.5"
         >
           <dt className="font-mono text-[0.8125rem] font-medium tracking-[-0.01em] text-ink-faint tabular-nums whitespace-nowrap transition-colors duration-120 group-hover:text-ink">
             {item.term}

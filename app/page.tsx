@@ -3,6 +3,7 @@ import { DataList } from "@/components/DataList";
 import { Entry } from "@/components/Entry";
 import {
   AwardIcon,
+  BookIcon,
   BriefcaseIcon,
   CpuIcon,
   ExternalLinkIcon,
@@ -14,12 +15,13 @@ import {
   MapPinIcon,
   SlidersIcon,
   TerminalIcon,
+  TrophyIcon,
 } from "@/components/Icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { CertificationCard } from "@/components/CertificationCard";
 import { CopyEmail } from "@/components/CopyEmail";
-import { certifications, credentials, education, experience, identity, languages, publications, referees, researchInterests, skills } from "@/content/profile";
+import { certifications, credentials, hackathons, education, experience, identity, languages, publications, referees, researchInterests, skills } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
@@ -65,19 +67,18 @@ const engineeringAndMl = projects.filter(
   (p) => p.kind !== "BE final-year project" && p.kind !== "Research project"
 );
 
+const chipBase =
+  "inline-flex items-center gap-2 h-9 text-ink-soft text-[0.875rem] font-medium tracking-[-0.01em] no-underline transition-colors duration-140 hover:text-accent hover:bg-accent-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+const chip = `${chipBase} px-3.5 rounded-full border border-rule hover:border-accent-border`;
+
+const chipIcon = "w-4 h-4 shrink-0";
+
 function renderLinkIcon(label: string) {
   const norm = label.toLowerCase();
-  if (norm.includes("github")) {
-    return (
-      <GithubIcon className="inline-block w-[0.9375rem] h-[0.9375rem] text-icon-github shrink-0 transition-transform duration-120 group-hover:scale-110" />
-    );
-  }
-  if (norm.includes("linkedin")) {
-    return (
-      <LinkedinIcon className="inline-block w-[0.9375rem] h-[0.9375rem] text-icon-linkedin shrink-0 transition-transform duration-120 group-hover:scale-110" />
-    );
-  }
-  return null;
+  if (norm.includes("github")) return <GithubIcon className={chipIcon} />;
+  if (norm.includes("linkedin")) return <LinkedinIcon className={chipIcon} />;
+  return <ExternalLinkIcon className={chipIcon} />;
 }
 
 export default function Home() {
@@ -85,45 +86,44 @@ export default function Home() {
     <>
       <MotionFadeIn delay={0}>
         <PageHeader
+          display
           title={identity.name}
           lede={identity.summary}
-          meta={
-            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 m-0">
-              <span className="inline-flex items-center gap-1.5 text-inherit no-underline">
-                <MapPinIcon className="inline-block w-[0.9375rem] h-[0.9375rem] text-icon-location shrink-0" />
-                <span>{identity.location}</span>
-              </span>
-              <span className="opacity-45 select-none" aria-hidden="true">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <a
-                  href={`mailto:${identity.email}`}
-                  className="inline-flex items-center gap-1.5 text-inherit no-underline transition-colors duration-140 hover:text-accent hover:underline hover:underline-offset-[0.2em] group"
-                >
-                  <MailIcon className="inline-block w-[0.9375rem] h-[0.9375rem] text-icon-email shrink-0 transition-transform duration-120 group-hover:scale-110" />
-                  <span>{identity.email}</span>
-                </a>
-                <CopyEmail email={identity.email} />
-              </span>
-              {identity.links.map((link) => (
-                <span key={link.href} className="inline-flex items-center gap-2">
-                  <span className="opacity-45 select-none" aria-hidden="true">
-                    ·
-                  </span>
+          links={
+            <div className="flex flex-col gap-3.5">
+              <ul className="m-0 p-0 list-none flex flex-wrap items-center gap-2">
+                <li className="inline-flex items-center rounded-full border border-rule transition-colors duration-140 hover:border-accent-border">
                   <a
-                    href={link.href}
-                    className="inline-flex items-center gap-1.5 text-inherit no-underline transition-colors duration-140 hover:text-accent hover:underline hover:underline-offset-[0.2em] group"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`mailto:${identity.email}`}
+                    className={`${chipBase} pl-3.5 pr-2.5 rounded-l-full`}
                   >
-                    {renderLinkIcon(link.label)}
-                    <span>{link.label}</span>
-                    <ExternalLinkIcon className="w-2.5 h-2.5 text-ink-faint opacity-50 group-hover:opacity-100 group-hover:text-accent transition-all" />
+                    <MailIcon className={chipIcon} />
+                    <span>{identity.email}</span>
                   </a>
-                </span>
-              ))}
-            </p>
+                  <span className="w-px h-4 bg-rule" aria-hidden="true" />
+                  <span className="px-1.5">
+                    <CopyEmail email={identity.email} />
+                  </span>
+                </li>
+                {identity.links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className={chip}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {renderLinkIcon(link.label)}
+                      <span>{link.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="inline-flex items-center gap-1.5 text-[0.8125rem] text-ink-faint tracking-[-0.005em]">
+                <MapPinIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>{identity.location}</span>
+              </div>
+            </div>
           }
         />
       </MotionFadeIn>
@@ -141,16 +141,16 @@ export default function Home() {
       <MotionFadeIn delay={0.11}>
         <Section
           title="Publications"
-          icon={<CpuIcon className="w-4 h-4 text-icon-research" />}
+          icon={<BookIcon className="w-4 h-4 text-icon-research" />}
         >
           {publications.map((pub) => (
             <Entry
               key={pub.title}
               when={pub.year}
               title={pub.title}
+              byline={pub.authors}
               where={`${pub.venue} · ${pub.status}`}
               whereHref={pub.href}
-              body={[pub.authors]}
             />
           ))}
         </Section>
@@ -235,9 +235,22 @@ export default function Home() {
         </Section>
       </MotionFadeIn>
 
+      <MotionFadeIn delay={0.33}>
+        <Section
+          title="Hackathons"
+          icon={<TrophyIcon className="w-4 h-4 text-icon-award" />}
+        >
+          <ul className="m-0 p-0 list-none space-y-1">
+            {hackathons.map((item) => (
+              <CertificationCard key={item.title} cert={item} />
+            ))}
+          </ul>
+        </Section>
+      </MotionFadeIn>
+
       <MotionFadeIn delay={0.36}>
         <Section
-          title="Certifications and awards"
+          title="Awards"
           icon={<AwardIcon className="w-4 h-4 text-icon-award" />}
         >
           <ul className="m-0 p-0 list-none space-y-1">

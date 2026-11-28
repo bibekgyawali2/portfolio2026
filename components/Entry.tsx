@@ -9,6 +9,7 @@ export function Entry({
   href,
   where,
   whereHref,
+  byline,
   logo,
   body,
   note,
@@ -18,6 +19,8 @@ export function Entry({
   href?: string;
   where?: string;
   whereHref?: string;
+  /** Secondary line set between title and `where`, e.g. authors. */
+  byline?: string;
   logo?: string;
   body?: string[];
   note?: string;
@@ -53,22 +56,27 @@ export function Entry({
                 title
               )}
             </h3>
+            {byline ? (
+              <div className="mt-1 text-ink text-[0.875rem] leading-[1.5] tracking-[-0.005em] text-pretty">
+                {emphasize(byline)}
+              </div>
+            ) : null}
             {where ? (
-              <p className="mt-1 mb-0 text-ink-soft text-[0.875rem] leading-[1.45] tracking-[-0.005em]">
+              <div className="mt-0.5 text-ink-soft text-[0.875rem] leading-[1.45] tracking-[-0.005em]">
                 {whereHref ? (
                   <a
                     href={whereHref}
                     target="_blank"
                     rel="noopener"
-                    className="text-inherit no-underline border-b border-rule hover:border-accent hover:text-accent transition-colors duration-140 inline-flex items-center gap-1 group/where"
+                    className="text-inherit underline decoration-rule decoration-1 underline-offset-[0.25em] hover:decoration-accent hover:text-accent transition-colors duration-140 group/where"
                   >
-                    <span>{where}</span>
-                    <ExternalLinkIcon className="w-2.5 h-2.5 opacity-40 group-hover/where:opacity-100 group-hover/where:text-accent transition-all" />
+                    {where}
+                    <ExternalLinkIcon className="inline-block align-[-0.05em] ml-1 w-2.5 h-2.5 opacity-40 group-hover/where:opacity-100 group-hover/where:text-accent transition-all" />
                   </a>
                 ) : (
                   where
                 )}
-              </p>
+              </div>
             ) : null}
           </div>
         </div>
@@ -77,7 +85,7 @@ export function Entry({
             {body.map((line, i) => (
               <li
                 key={i}
-                className="relative pl-4.5 mb-2 last:mb-0 text-pretty before:content-[''] before:absolute before:left-0 before:top-[0.72em] before:w-1.5 before:h-[1.5px] before:rounded-[1px] before:bg-accent before:opacity-60"
+                className="relative pl-4.5 mb-2 last:mb-0 text-pretty before:content-[''] before:absolute before:left-0 before:top-[0.78em] before:w-[0.4rem] before:h-0.5 before:rounded-full before:bg-accent before:opacity-45"
               >
                 {emphasize(line)}
               </li>
@@ -85,9 +93,9 @@ export function Entry({
           </ul>
         ) : null}
         {note ? (
-          <p className="mt-2.5 mb-0 text-[0.8125rem] leading-[1.5] text-ink-faint font-mono">
+          <div className="mt-2 text-[0.875rem] leading-[1.55] text-ink-faint tracking-[-0.005em] text-pretty max-w-[36rem]">
             {note}
-          </p>
+          </div>
         ) : null}
       </div>
     </article>
