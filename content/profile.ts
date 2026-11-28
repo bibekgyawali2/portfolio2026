@@ -12,7 +12,7 @@ export const identity = {
     { label: "GitHub", href: "https://github.com/bibekgyawali2" },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/bibek-gyawali-433642236/",
+      href: "https://www.linkedin.com/in/bibek-gyawali/",
     },
   ],
 };
@@ -50,7 +50,7 @@ export const nav = [
 
 export const education = [
   {
-    period: "2017–2022",
+    period: "2017–2025",
     degree: "B.E. Electronics and Communication Engineering",
     institution: "Tribhuvan University, Kathmandu",
     note: "Relevant coursework: Digital Signal Processing, Control Systems, Microprocessor and Embedded Systems, Probability and Statistics, Instrumentation Systems.",
