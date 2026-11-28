@@ -35,7 +35,7 @@ export const nav = [
 
 export const education = [
   {
-    period: "2018–2023",
+    period: "2017–2022",
     degree: "B.E. Electronics and Communication Engineering",
     institution: "Tribhuvan University, Kathmandu",
     note: "Relevant coursework: Digital Signal Processing, Control Systems, Microprocessor and Embedded Systems, Probability and Statistics, Instrumentation Systems.",
