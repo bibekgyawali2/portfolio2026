@@ -17,6 +17,21 @@ export const identity = {
   ],
 };
 
+export const researchInterests = [
+  {
+    term: "Memory systems",
+    description: "Hiding DRAM refresh stalls and other memory latency.",
+  },
+  {
+    term: "LLM inference serving",
+    description: "Deciding when cost prediction pays off, and routing requests by cost and quality.",
+  },
+  {
+    term: "Low-resource language technology",
+    description: "Small speech and tokenization models for languages such as Nepali that run on limited compute.",
+  },
+];
+
 export const credentials = {
   gpa: "",
   gradingScale: "",
@@ -191,8 +206,7 @@ export const publications: Publication[] = [
     title: "Racing versus routing for hiding DRAM refresh stalls with cross-channel replicas",
     authors: "Katwal, S., *Gyawali, B.*, Parajuli, S., & Shrestha, S.",
     venue: "Integration, the VLSI Journal (Elsevier)",
-    status: "Under review · preprint on SSRN",
-    href: "https://doi.org/10.2139/ssrn.7537683",
+    status: "Under review",
   },
 ];
 

@@ -19,7 +19,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { CertificationCard } from "@/components/CertificationCard";
 import { CopyEmail } from "@/components/CopyEmail";
-import { certifications, credentials, education, experience, identity, languages, publications, referees, skills } from "@/content/profile";
+import { certifications, credentials, education, experience, identity, languages, publications, referees, researchInterests, skills } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
@@ -86,6 +86,7 @@ export default function Home() {
       <MotionFadeIn delay={0}>
         <PageHeader
           title={identity.name}
+          lede={identity.summary}
           meta={
             <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 m-0">
               <span className="inline-flex items-center gap-1.5 text-inherit no-underline">
@@ -129,9 +130,36 @@ export default function Home() {
 
       <MotionFadeIn delay={0.06}>
         <Section
+          title="Research interests"
+          icon={<CpuIcon className="w-4 h-4 text-icon-research" />}
+          className="mt-8 sm:mt-10"
+        >
+          <DataList items={researchInterests} />
+        </Section>
+      </MotionFadeIn>
+
+      <MotionFadeIn delay={0.11}>
+        <Section
+          title="Publications"
+          icon={<CpuIcon className="w-4 h-4 text-icon-research" />}
+        >
+          {publications.map((pub) => (
+            <Entry
+              key={pub.title}
+              when={pub.year}
+              title={pub.title}
+              where={`${pub.venue} · ${pub.status}`}
+              whereHref={pub.href}
+              body={[pub.authors]}
+            />
+          ))}
+        </Section>
+      </MotionFadeIn>
+
+      <MotionFadeIn delay={0.16}>
+        <Section
           title="Education"
           icon={<GraduationCapIcon className="w-4 h-4 text-icon-education" />}
-          className="mt-8 sm:mt-10"
         >
           {education.map((item) => (
             <Entry
@@ -151,25 +179,7 @@ export default function Home() {
         </Section>
       </MotionFadeIn>
 
-      <MotionFadeIn delay={0.15}>
-        <Section
-          title="Publications"
-          icon={<CpuIcon className="w-4 h-4 text-icon-research" />}
-        >
-          {publications.map((pub) => (
-            <Entry
-              key={pub.title}
-              when={pub.year}
-              title={pub.title}
-              where={`${pub.venue} · ${pub.status}`}
-              whereHref={pub.href}
-              body={[pub.authors]}
-            />
-          ))}
-        </Section>
-      </MotionFadeIn>
-
-      <MotionFadeIn delay={0.18}>
+      <MotionFadeIn delay={0.21}>
         <Section
           title="Professional experience"
           icon={<BriefcaseIcon className="w-4 h-4 text-icon-experience" />}
@@ -190,7 +200,7 @@ export default function Home() {
         </Section>
       </MotionFadeIn>
 
-      <MotionFadeIn delay={0.24}>
+      <MotionFadeIn delay={0.26}>
         <Section
           title="Projects"
           icon={<TerminalIcon className="w-4 h-4 text-icon-projects" />}
@@ -216,7 +226,7 @@ export default function Home() {
         </Section>
       </MotionFadeIn>
 
-      <MotionFadeIn delay={0.3}>
+      <MotionFadeIn delay={0.31}>
         <Section
           title="Technical skills"
           icon={<SlidersIcon className="w-4 h-4 text-icon-skills" />}
@@ -238,7 +248,7 @@ export default function Home() {
         </Section>
       </MotionFadeIn>
 
-      <MotionFadeIn delay={0.4}>
+      <MotionFadeIn delay={0.41}>
         <Section
           title="Languages"
           icon={<GlobeIcon className="w-4 h-4 text-icon-skills" />}
