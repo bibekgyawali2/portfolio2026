@@ -19,8 +19,8 @@ export const identity = {
 
 export const researchInterests = [
   {
-    term: "Memory systems",
-    description: "Hiding DRAM refresh stalls and other memory latency.",
+    term: "Computer architecture",
+    description: "Memory systems and DRAM design, such as hiding refresh stalls and reducing memory latency for data-intensive workloads.",
   },
   {
     term: "LLM inference serving",
@@ -46,7 +46,7 @@ export const nav = [
 
 export const education = [
   {
-    period: "2017–2025",
+    period: "",
     degree: "B.E. Electronics and Communication Engineering",
     institution: "Tribhuvan University, Kathmandu",
     note: "Relevant coursework: Digital Signal Processing, Control Systems, Microprocessor and Embedded Systems, Probability and Statistics, Instrumentation Systems.",
