@@ -151,6 +151,7 @@ export default function Home() {
               byline={pub.authors}
               where={`${pub.venue} · ${pub.status}`}
               whereHref={pub.href}
+              body={pub.body}
             />
           ))}
         </Section>

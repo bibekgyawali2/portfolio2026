@@ -168,6 +168,7 @@ export type Publication = {
   venue: string;
   status: string;
   href?: string;
+  body?: string[];
 };
 
 export const publications: Publication[] = [
@@ -178,6 +179,9 @@ export const publications: Publication[] = [
     venue: "Proceedings of the 19th IOE Graduate Conference, Institute of Engineering, Tribhuvan University",
     status: "In press · presented November 27, 2026, Pokhara",
     href: "https://ioegc.ioepas.edu.np/19ioegc/verify/IOE19-PART--79BF-BB72-7E8B",
+    body: [
+      "Companion [interactive GPU-cluster simulator](https://bibekgyawali2.github.io/adaptive-llm-simulation/) comparing request routers across A100, H100, and A40 GPUs calibrated to Vidur with Azure LLM traces.",
+    ],
   },
   {
     year: "2026",
