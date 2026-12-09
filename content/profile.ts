@@ -5,9 +5,11 @@
 export const identity = {
   name: "Bibek Gyawali",
   summary:
-    "Electronics and Communication Engineering graduate from Tribhuvan University, working as a software engineer at Kingsoft Tech in Kathmandu. Alongside work, I've been getting into research on making machine learning systems more efficient, mainly how LLM requests are served and how memory systems handle latency, and I'm preparing to apply for graduate study to build a stronger research foundation.",
+    "I'm a software engineer at Kingsoft Tech in Kathmandu and an Electronics and Communication Engineering graduate of Tribhuvan University. My research is on LLM inference serving and memory systems: when predicting latency is worth its cost in request routing, and how DRAM refresh adds to tail latency. I'm preparing to apply for graduate study.",
   location: "Kathmandu, Nepal",
   email: "gyawali.b@outlook.com",
+  /** PDF served from public/. Rebuild from ../CV and copy over when it changes. */
+  cv: "/Bibek_Gyawali_CV.pdf",
   links: [
     { label: "GitHub", href: "https://github.com/bibekgyawali2" },
     {
@@ -19,12 +21,28 @@ export const identity = {
 
 export const researchInterests = [
   {
-    term: "Computer architecture",
-    description: "Memory systems and DRAM design, such as hiding refresh stalls and reducing memory latency for data-intensive workloads.",
+    term: "LLM inference",
+    description:
+      "Request routing and scheduling on heterogeneous GPU clusters; latency–cost trade-offs.",
   },
   {
-    term: "LLM inference serving",
-    description: "Deciding when cost prediction pays off, and routing requests by cost and quality.",
+    term: "Memory systems",
+    description:
+      "DRAM refresh and tail latency; memory bandwidth limits in LLM inference.",
+  },
+];
+
+export const researchExperience = [
+  {
+    period: "Mar 2024 – Dec 2025",
+    role: "Research Collaborator",
+    institution:
+      "Independent research with students from IOE Thapathali Campus, Tribhuvan University",
+    body: [
+      "*LLM request routing (first author).* Built a simulator of A100, H100 and A40 GPUs serving Llama-2-7B, calibrated to the Vidur simulator, and designed an adaptive router that uses a latency predictor only when its gain exceeds its cost. A learned predictor was up to 22.6% worse at p95 than simple rules on mixed GPUs; the adaptive router kept p95 within 5% of the best simple rule in 12 of 13 scenarios over 13,140 simulation runs.",
+      "*DRAM refresh stalls.* Implemented cross-channel racing and per-request telemetry for DRAM in gem5 and Ramulator2. Racing removes 94% of the p99 latency added by refresh, versus 19–55% for routing, but adds 62–74% DRAM traffic and slows a bandwidth-bound workload by 20.5%.",
+      "*Nepali tokenization.* Wrote a from-scratch BPE library for Nepali with byte-, syllable- and grapheme-level variants. Syllable-aware BPE keeps 99.91% of syllables whole (byte BPE: 97.40%) at no token cost.",
+    ],
   },
 ];
 
@@ -41,15 +59,20 @@ export const credentials = {
 
 export const nav = [
   { label: "Projects", href: "/projects" },
+  { label: "CV", href: "/Bibek_Gyawali_CV.pdf" },
 ];
 
 
 export const education = [
   {
     period: "",
-    degree: "B.E. Electronics and Communication Engineering",
+    degree: "Bachelor of Engineering, Electronics and Communication Engineering",
     institution: "Tribhuvan University, Kathmandu",
-    note: "Relevant coursework: Digital Signal Processing, Control Systems, Microprocessor and Embedded Systems, Probability and Statistics, Instrumentation Systems.",
+    body: [
+      "Final-year project: [Low-cost automated ventilator with real-time patient monitoring](/projects/ventilator).",
+      "Designed a closed-loop PID controller in embedded C to regulate airway pressure, and integrated sensors to monitor SpO₂, heart rate, and body temperature.",
+    ],
+    note: "",
   },
 ];
 
@@ -59,65 +82,32 @@ export const experience = {
     {
       period: "Dec 2025 – present",
       role: "Software Engineer",
-      institution: "Kingsoft Tech Pvt. Ltd., Kathmandu",
+      institution: "Kingsoft Tech, Kathmandu",
       institutionHref: "https://www.linkedin.com/company/kingsoft-tech/",
       logo: "/logos/kingsoft.png",
       body: [
-        "Built the backend of a production LLM assistant (Django, Celery, Redis, PostgreSQL), passing each request through validation, safety screening, retrieval, function calling and output checks.",
-        "Designed a LiteLLM model gateway across multiple commercial and open-weight LLM providers, with fallback routes, backoff retries and failover for full and streamed responses.",
-        "Made inference cost and latency measurable and bounded by tracing latency, tokens and cost for every pipeline stage, enforcing per-user daily budgets and caching repeated queries.",
-        "Added an asynchronous vision pipeline that turns user-uploaded photos into structured estimates with a multimodal model, returning validated JSON and retrying or refunding usage when a provider fails.",
-      ],
-      note: "",
-    },
-    {
-      period: "Mar 2024 – Nov 2025",
-      role: "Independent Researcher",
-      institution: "With S. Katwal and co-authors, Kathmandu",
-      institutionHref: "",
-      logo: "",
-      body: [
-        "Researched Nepali tokenization (marginal-utility BPE vocabularies) and DRAM refresh, leading to the 2026 manuscripts.",
+        "Develop the backend of a production AI assistant with automatic failover across LLM providers.",
+        "Profile API latency with Django middleware that flags slow or duplicate queries.",
+        "Remove N+1 query bottlenecks with SQL batching, Redis caching, and Celery workers.",
+        "Track per-step latency, token use, and cost, and cap spend with per-user limits.",
       ],
       note: "",
     },
     {
       period: "Nov 2022 – Feb 2024",
       role: "Mobile Application Developer",
-      institution: "CellApp / SmartPalika, Kathmandu",
+      institution: "CellApp, Kathmandu",
       institutionHref: "https://www.linkedin.com/company/smartpalika/",
       logo: "/logos/cellapp.png",
       body: [
-        "Rolled out municipal service apps to 15+ local governments across Nepal, including the official Kathmandu Metropolitan City app.",
-        "Developed Kirana Pasal, a SaaS retail platform for inventory, billing and analytics deployed to 1,000+ businesses, and Narmin Calendar, a scheduling tool for rural local governments.",
-        "Added local database storage in Flutter so apps kept working offline on unreliable rural networks.",
-        "Managed releases of all apps to the Google Play Store and Apple App Store.",
+        "Shipped Flutter apps for 15+ municipalities, including [Kathmandu Metropolitan City](/projects/kathmandu-metropolitan-app).",
+        "Developed [Kirana Pasal](https://play.google.com/store/apps/details?id=co.cellapp.kirana), a retail inventory and billing app used by 1,000+ businesses.",
+        "Demonstrated the apps at municipal offices and turned staff feedback into updates.",
       ],
       note: "",
     },
   ],
 };
-
-export const skills = [
-  {
-    term: "Languages",
-    description: "Python, Rust, C/C++, Dart, JavaScript/TypeScript",
-  },
-  {
-    term: "ML & Deep Learning",
-    description:
-      "PyTorch, TensorFlow/Keras, Hugging Face, scikit-learn, NumPy, pandas, Matplotlib",
-  },
-  {
-    term: "Embedded & Control",
-    description:
-      "Arduino (embedded C/C++), PID control",
-  },
-  {
-    term: "Frameworks & Tools",
-    description: "Django, React, Next.js, Flutter, Axum, PostgreSQL, Docker, AWS, Git, GitHub Actions",
-  },
-];
 
 export type Certification = {
   title: string;
@@ -130,21 +120,21 @@ export type Certification = {
 export const hackathons: Certification[] = [
   {
     title: "Frogtoberfest 2026: Top 5 Team",
-    issuer: "Leapfrog Open Source · AI and open-source project",
+    issuer: "Leapfrog Open Source",
     year: "2026",
     logo: "/logos/leapfrog.png",
     href: "https://drive.google.com/file/d/1wiLpL9T0wBudc2poq4hpaQK66zY3QbMN/view?usp=sharing",
   },
   {
     title: "AMD Developer Hackathon: ACT III",
-    issuer: "lablab.ai · Qwen3-based submission",
+    issuer: "lablab.ai · Certificate of completion",
     year: "2026",
     logo: "/logos/amd.svg",
     href: "https://lablab.build/u/@gyawalibibek0262697/ai-hackathons/amd-developer-hackathon-act-iii/certificate",
   },
   {
     title: "Vultr: Agent Rush Hackathon",
-    issuer: "lablab.ai · Vultr-based agent submission",
+    issuer: "lablab.ai · Certificate of completion",
     year: "2026",
     logo: "/logos/vultr.png",
     href: "https://lablab.build/u/@gyawalibibek0262697/ai-hackathons/vultr-hackathon/certificate",
@@ -187,39 +177,23 @@ export const publications: Publication[] = [
     year: "2026",
     title: "Efficiency over scale: A lightweight approach to Nepali automatic speech recognition",
     authors: "Parajuli, S., Katwal, S., Poudyal, S., Shakya, S., & *Gyawali, B.*",
-    venue: "International Journal on Engineering Technology (InJET), 4(1)",
+    venue: "International Journal on Engineering Technology (InJET)",
     status: "In press",
   },
   {
     year: "2026",
     title: "Marginal-utility akshara inventories for Nepali BPE under a fixed vocabulary budget",
     authors: "Katwal, S., *Gyawali, B.*, Gyawali, N., Poudel, P., & Parajuli, S.",
-    venue: "Proceedings of AICTC-2027 (Springer)",
-    status: "In press · accepted for oral presentation",
+    venue: "Proceedings of the 7th International Conference on Advances in Information Communication Technology and Computing (AICTC-2027), Springer",
+    status: "Accepted · oral presentation",
   },
   {
     year: "2026",
     title: "Racing versus routing for hiding DRAM refresh stalls with cross-channel replicas",
     authors: "Katwal, S., *Gyawali, B.*, Parajuli, S., & Shrestha, S.",
     venue: "Integration, the VLSI Journal (Elsevier)",
-    status: "Under review",
-  },
-];
-
-export const languages = [
-  { term: "English", description: "IELTS Academic (2026): 7.0 overall (Listening 7.5, Reading 7.0, Writing 6.0, Speaking 6.5)" },
-  { term: "Nepali", description: "Native" },
-];
-
-export const awards = [
-  {
-    term: "2023",
-    description: "Award of Excellence, CellApp / SmartPalika",
-  },
-  {
-    term: "2023",
-    description:
-      "Supervised Machine Learning: Regression and Classification | DeepLearning.AI (Coursera)",
+    status: "Under review · preprint",
+    href: "https://ssrn.com/abstract=7537683",
   },
 ];
 

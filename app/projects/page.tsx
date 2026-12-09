@@ -10,12 +10,12 @@ import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Engineering and research projects by Bibek Gyawali in embedded systems, instrumentation, signal processing, and applied machine learning.",
+    "A research tool, a final-year hardware project, a municipal app, and two machine learning projects by Bibek Gyawali.",
   alternates: { canonical: `${site.url}/projects` },
   openGraph: {
     title: `Projects | ${identity.name}`,
     description:
-      "Selected work in embedded control systems, biomedical instrumentation, applied machine learning, and time-series modeling.",
+      "A research tool, a final-year hardware project, a municipal app, and two machine learning projects by Bibek Gyawali.",
     url: `${site.url}/projects`,
     siteName: site.name,
     locale: site.locale,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Projects | ${identity.name}`,
     description:
-      "Selected work in embedded control systems, biomedical instrumentation, applied machine learning, and time-series modeling.",
+      "A research tool, a final-year hardware project, a municipal app, and two machine learning projects by Bibek Gyawali.",
   },
 };
 
@@ -41,7 +41,7 @@ const collectionSchema = {
   url: `${site.url}/projects`,
   name: `Projects | ${identity.name}`,
   description:
-    "Engineering and research projects by Bibek Gyawali in embedded systems, instrumentation, signal processing, and applied machine learning.",
+    "A research tool, a final-year hardware project, a municipal app, and two machine learning projects by Bibek Gyawali.",
   isPartOf: {
     "@id": `${site.url}/#website`,
   },
@@ -73,11 +73,14 @@ export default function Projects() {
       <MotionFadeIn delay={0}>
         <PageHeader
           title="Projects"
-          lede="Selected work in embedded control systems, biomedical instrumentation, applied machine learning, and time-series modeling."
+          lede="A research tool, my final-year hardware project, a municipal app, and two machine learning projects."
         />
       </MotionFadeIn>
       <MotionFadeIn delay={0.08}>
-        <ProjectList projects={projects} headingLevel="h2" />
+        <ProjectList
+          projects={[...projects].sort((a, b) => Number(b.year) - Number(a.year))}
+          headingLevel="h2"
+        />
       </MotionFadeIn>
     </>
   );

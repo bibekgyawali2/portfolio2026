@@ -18,7 +18,7 @@ export function ProjectBody({
           {section.body.map((text, i) => (
             <p
               key={i}
-              className="mb-4.5 last:mb-0 text-ink-soft text-[0.9375rem] leading-[1.65] tracking-[-0.008em]"
+              className="mb-4.5 last:mb-0 text-ink-soft text-[0.9375rem] leading-[1.65] tracking-[-0.008em] text-pretty [&_em]:not-italic [&_em]:font-semibold [&_em]:text-ink"
             >
               {emphasize(text)}
             </p>

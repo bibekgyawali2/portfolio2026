@@ -2,6 +2,7 @@ import { identity } from "@/content/profile";
 import {
   ArrowUpIcon,
   ExternalLinkIcon,
+  FileTextIcon,
   GithubIcon,
   LinkedinIcon,
   MailIcon,
@@ -56,6 +57,17 @@ export function SiteFooter() {
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href={identity.cv}
+              className="inline-flex items-center gap-1.5 text-ink-faint no-underline pb-0.5 border-b border-transparent transition-colors duration-140 hover:text-accent hover:border-accent group"
+              target="_blank"
+              rel="noopener"
+            >
+              <FileTextIcon className="w-3.5 h-3.5 text-accent shrink-0 transition-transform duration-120 group-hover:-translate-y-px" />
+              <span>CV</span>
+            </a>
+          </li>
         </ul>
         <span className="opacity-35 select-none" aria-hidden="true">
           ·

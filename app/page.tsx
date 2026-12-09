@@ -7,13 +7,13 @@ import {
   BriefcaseIcon,
   CpuIcon,
   ExternalLinkIcon,
+  FileTextIcon,
+  FlaskIcon,
   GithubIcon,
-  GlobeIcon,
   GraduationCapIcon,
   LinkedinIcon,
   MailIcon,
   MapPinIcon,
-  SlidersIcon,
   TerminalIcon,
   TrophyIcon,
 } from "@/components/Icons";
@@ -21,7 +21,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { CertificationCard } from "@/components/CertificationCard";
 import { CopyEmail } from "@/components/CopyEmail";
-import { certifications, credentials, hackathons, education, experience, identity, languages, publications, referees, researchInterests, skills } from "@/content/profile";
+import { certifications, credentials, hackathons, education, experience, identity, publications, referees, researchExperience, researchInterests } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
@@ -63,9 +63,9 @@ const record = [
   },
 ].filter((item) => item.description);
 
-const engineeringAndMl = projects.filter(
-  (p) => p.kind !== "BE final-year project" && p.kind !== "Research project"
-);
+/** Projects shown on the front page; the rest live on /projects. */
+const featured = ["noveltyaxis"];
+const selectedProjects = projects.filter((p) => featured.includes(p.slug));
 
 const chipBase =
   "inline-flex items-center gap-2 h-9 text-ink-soft text-[0.875rem] font-medium tracking-[-0.01em] no-underline transition-colors duration-140 hover:text-accent hover:bg-accent-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -118,6 +118,18 @@ export default function Home() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={identity.cv}
+                    className={chip}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <FileTextIcon className={chipIcon} />
+                    <span>CV</span>
+                    <span className="sr-only">(PDF, opens in a new tab)</span>
+                  </a>
+                </li>
               </ul>
               <div className="inline-flex items-center gap-1.5 text-[0.8125rem] text-ink-faint tracking-[-0.005em]">
                 <MapPinIcon className="w-3.5 h-3.5 shrink-0" />
@@ -157,6 +169,23 @@ export default function Home() {
         </Section>
       </MotionFadeIn>
 
+      <MotionFadeIn delay={0.14}>
+        <Section
+          title="Research experience"
+          icon={<FlaskIcon className="w-4 h-4 text-icon-research" />}
+        >
+          {researchExperience.map((item) => (
+            <Entry
+              key={item.role}
+              when={item.period}
+              title={item.role}
+              where={item.institution}
+              body={item.body}
+            />
+          ))}
+        </Section>
+      </MotionFadeIn>
+
       <MotionFadeIn delay={0.16}>
         <Section
           title="Education"
@@ -168,7 +197,8 @@ export default function Home() {
               when={item.period}
               title={item.degree}
               where={item.institution}
-              note={item.note}
+              body={item.body}
+              note={item.note || undefined}
             />
           ))}
 
@@ -182,7 +212,7 @@ export default function Home() {
 
       <MotionFadeIn delay={0.21}>
         <Section
-          title="Professional experience"
+          title="Work experience"
           icon={<BriefcaseIcon className="w-4 h-4 text-icon-experience" />}
           lede={experience.preamble || undefined}
         >
@@ -203,11 +233,11 @@ export default function Home() {
 
       <MotionFadeIn delay={0.26}>
         <Section
-          title="Projects"
+          title="Selected projects"
           icon={<TerminalIcon className="w-4 h-4 text-icon-projects" />}
           more={{ href: "/projects", label: "All projects" }}
         >
-          {engineeringAndMl.map((project) => (
+          {selectedProjects.map((project) => (
             <Entry
               key={project.slug}
               when={project.year}
@@ -224,15 +254,6 @@ export default function Home() {
               body={[project.summary]}
             />
           ))}
-        </Section>
-      </MotionFadeIn>
-
-      <MotionFadeIn delay={0.31}>
-        <Section
-          title="Technical skills"
-          icon={<SlidersIcon className="w-4 h-4 text-icon-skills" />}
-        >
-          <DataList items={skills} />
         </Section>
       </MotionFadeIn>
 
@@ -259,15 +280,6 @@ export default function Home() {
               <CertificationCard key={cert.title} cert={cert} />
             ))}
           </ul>
-        </Section>
-      </MotionFadeIn>
-
-      <MotionFadeIn delay={0.41}>
-        <Section
-          title="Languages"
-          icon={<GlobeIcon className="w-4 h-4 text-icon-skills" />}
-        >
-          <DataList items={languages} />
         </Section>
       </MotionFadeIn>
 

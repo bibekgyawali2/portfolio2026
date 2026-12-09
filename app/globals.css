@@ -152,37 +152,41 @@ body {
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--sans);
-  color: var(--ink);
-  text-wrap: balance;
-  letter-spacing: -0.022em;
-}
+/* Element defaults live in the base layer so Tailwind utilities on a
+   component always win. Unlayered rules here would silently override them. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--sans);
+    color: var(--ink);
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+  }
 
-code,
-kbd,
-samp,
-pre {
-  font-family: var(--mono);
-  font-feature-settings: "liga" 0, "zero" 1;
-}
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--mono);
+    font-feature-settings: "liga" 0, "zero" 1;
+  }
 
-p {
-  margin: 0 0 0.75rem;
-  text-wrap: pretty;
-}
+  p {
+    margin: 0 0 0.75rem;
+    text-wrap: pretty;
+  }
 
-p:last-child {
-  margin-bottom: 0;
-}
+  p:last-child {
+    margin-bottom: 0;
+  }
 
-em {
-  font-style: italic;
+  em {
+    font-style: italic;
+  }
 }
 
 @layer base {

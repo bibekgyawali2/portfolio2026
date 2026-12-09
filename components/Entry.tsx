@@ -44,7 +44,7 @@ export function Entry({
             </div>
           ) : null}
           <div className="min-w-0 flex-1">
-            <h3 className="m-0 text-[1rem] font-semibold tracking-[-0.02em] leading-[1.35] text-ink">
+            <h3 className="m-0 text-[1rem] font-semibold tracking-[-0.02em] leading-[1.35] text-ink text-pretty">
               {href ? (
                 <Link
                   href={href}
@@ -57,7 +57,7 @@ export function Entry({
               )}
             </h3>
             {byline ? (
-              <div className="mt-1 text-ink text-[0.875rem] leading-[1.5] tracking-[-0.005em] text-pretty">
+              <div className="mt-1 text-ink text-[0.875rem] leading-[1.5] tracking-[-0.005em] text-pretty [&_em]:not-italic [&_em]:font-semibold [&_em]:text-ink">
                 {emphasize(byline)}
               </div>
             ) : null}
@@ -81,7 +81,7 @@ export function Entry({
           </div>
         </div>
         {body?.length ? (
-          <ul className="mt-2.5 mb-0 p-0 list-none text-ink-soft text-[0.9375rem] leading-[1.62] tracking-[-0.008em]">
+          <ul className="mt-2.5 mb-0 p-0 list-none text-ink-soft text-[0.9375rem] leading-[1.62] tracking-[-0.008em] [&_em]:not-italic [&_em]:font-semibold [&_em]:text-ink">
             {body.map((line, i) => (
               <li
                 key={i}

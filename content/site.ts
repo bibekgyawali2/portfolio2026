@@ -6,42 +6,28 @@ export const site = {
   url: "https://bibekgyawali.com.np",
   name: identity.name,
   /** Shown as the browser tab title on the front page, and in search results. */
-  title: `${identity.name} | Electronics & Communication Engineering Graduate, Kathmandu`,
+  title: `${identity.name} | LLM Inference and Memory Systems`,
   description:
-    "Bibek Gyawali is an Electronics and Communication Engineering graduate from Tribhuvan University and a software engineer in Kathmandu, Nepal, interested in research on efficient machine learning systems.",
+    "Bibek Gyawali is a software engineer in Kathmandu, Nepal, and an Electronics and Communication Engineering graduate of Tribhuvan University. His research is on LLM inference serving and memory systems.",
   locale: "en_US",
   keywords: [
     "Bibek Gyawali",
-    "Electronics Engineer",
-    "Communication Engineer",
-    "Software Engineer",
-    "Kathmandu",
-    "Nepal",
-    "Tribhuvan University",
-    "Institute of Engineering",
-    "Embedded Systems",
-    "Biomedical Instrumentation",
-    "PID Controller",
-    "Automated Ventilator",
-    "Digital Signal Processing",
-    "Machine Learning",
-    "PyTorch",
-    "Flutter Developer",
-    "Civic Technology",
-    "SmartPalika",
-    "Kingsoft",
-    "Time Series Forecasting",
-    "Electronics Engineering",
-    "NoveltyAxis",
-    "Research Idea Checker",
-    "Prior Art Discovery",
-    "Academic Paper Review",
-    "Citation Checker",
     "LLM Inference",
     "Request Routing",
+    "Heterogeneous GPU Clusters",
+    "Memory Systems",
     "DRAM Refresh",
+    "Tail Latency",
+    "gem5",
+    "Ramulator2",
     "Nepali Speech Recognition",
     "Nepali Tokenization",
+    "Software Engineer",
+    "Electronics and Communication Engineering",
+    "Tribhuvan University",
+    "Kathmandu",
+    "Nepal",
+    "NoveltyAxis",
   ],
 };
 
@@ -59,7 +45,7 @@ export const personSchema = {
   url: site.url,
   image: `${site.url}/og.png`,
   email: `mailto:${identity.email}`,
-  jobTitle: "Electronics and Communication Engineer",
+  jobTitle: "Software Engineer",
   description: site.description,
   gender: "https://schema.org/Male",
   nationality: {
@@ -84,17 +70,7 @@ export const personSchema = {
   worksFor: [
     {
       "@type": "Organization",
-      name: "Kingsoft Tech Pvt. Ltd.",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Kathmandu",
-        addressCountry: "NP",
-      },
-    },
-    {
-      "@type": "Organization",
-      name: "CellApp / SmartPalika",
-      url: "https://smartpalika.org",
+      name: "Kingsoft Tech",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kathmandu",
@@ -113,19 +89,18 @@ export const personSchema = {
     ...(cert.href ? { url: cert.href } : {}),
   })),
   knowsAbout: [
+    "LLM Inference",
+    "Request Routing",
+    "Memory Systems",
+    "DRAM",
+    "Computer Architecture",
+    "gem5",
     "Electronics and Communication Engineering",
-    "Digital Signal Processing",
     "Embedded Systems",
-    "Control Systems",
-    "PID Controllers",
-    "Machine Learning",
-    "PyTorch",
-    "Flutter",
-    "Django",
-    "React",
+    "PID Control",
     "Rust",
-    "Biomedical Instrumentation",
-    "Automatic Speech Recognition",
+    "Python",
+    "Django",
   ],
   sameAs: [
     ...identity.links.map((link) => link.href),
@@ -172,7 +147,7 @@ export const profilePageSchema = {
     height: "630",
   },
   dateCreated: "2024-01-01",
-  dateModified: "2026-11-28",
+  dateModified: "2026-12-09",
 };
 
 /** Combined Schema.org @graph for Root Layout */
@@ -250,7 +225,7 @@ export function createProjectSchema(project: Project) {
     return {
       ...base,
       applicationCategory:
-        project.kind === "Civic technology"
+        project.kind === "Mobile app"
           ? "GovernmentApplication"
           : project.kind.includes("Research")
           ? "ResearchApplication"

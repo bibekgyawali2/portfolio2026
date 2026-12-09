@@ -22,6 +22,22 @@ export function Nav({ name = "HOME" }: { name?: string }) {
 
       <ul className="flex items-center gap-6 max-sm:gap-3.5 m-0 p-0 list-none font-mono text-[0.8125rem]">
         {nav.map((item) => {
+          if (item.href.endsWith(".pdf")) {
+            return (
+              <li key={item.href} className="relative flex items-center">
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="relative no-underline py-1 px-0.5 transition-colors duration-140 tracking-[-0.01em] text-ink-faint hover:text-accent"
+                >
+                  {item.label}
+                  <span className="sr-only"> (PDF, opens in a new tab)</span>
+                </a>
+              </li>
+            );
+          }
+
           const current =
             item.href === "/"
               ? pathname === "/"

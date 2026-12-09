@@ -1,18 +1,19 @@
+/**
+ * Project pages. Every claim here must be checkable against the CV
+ * (../CV/Bibek_Gyawali_CV.tex), a public repo, a live site, or a store listing.
+ * See CLAUDE.md, "Content rules".
+ */
 export type Project = {
   slug: string;
   title: string;
   year: string;
   kind: string;
-  /** One line, used in lists. */
+  /** One or two sentences, used in lists. */
   summary: string;
   /** Opening line on the project's own page. */
   lede: string;
   facts: { term: string; description: string }[];
   repo?: string;
-  /** Assessment, for work that carries one. */
-  grade?: string;
-  /** Condensed bullets for the CV page; falls back to `summary`. */
-  cv?: string[];
   /** Optional link to a running deployment or app store. */
   demo?: string;
   demoLabel?: string;
@@ -22,81 +23,33 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "noveltyaxis",
-    title: "NoveltyAxis: Autonomous Research Idea & Prior Art Discovery Platform",
+    title: "NoveltyAxis",
     year: "2026",
-    kind: "Research intelligence & AI systems",
+    kind: "Research tool",
     demo: "https://noveltyaxis.com/",
-    demoLabel: "Live platform (noveltyaxis.com)",
-    cv: [
-      "Built and deployed [noveltyaxis.com](https://noveltyaxis.com/), a web platform that checks whether a research idea has already been published and reviews draft papers before submission; rewrote the backend from Python to Rust.",
-      "Designed an AI agent that decides its next step (search, read, verify or refine) by how much it expects to learn, looks for evidence against the idea, and stops once new steps add little.",
-      "Guarded against fabricated citations: every quote is checked word for word against the source paper, and final reports are assembled from verified records rather than written by the model.",
-      "Created a 26-item pilot benchmark that tests whether AI agents can recognize already-published ideas by hiding all papers released after a cutoff date, with an automatic scoring pipeline.",
-      "Added a paper-review mode that lists each mistake with a quote and a suggested fix, flags invented or retracted references, and produces two independent reviewer reports.",
-    ],
+    demoLabel: "noveltyaxis.com",
     summary:
-      "Autonomous scholarly research intelligence platform that investigates research ideas, maps literature across open academic registries, and audits pre-submission manuscripts.",
-    lede: "An end-to-end research intelligence platform built in Rust and Next.js that validates novel research ideas against published literature, conducts automated pre-submission paper reviews with line-by-line evidence, and verifies citation integrity without LLM hallucination.",
+      "An AI agent that checks a research idea's novelty, searching until new evidence adds little. The agent, paper search, and hosted service run as a single Rust binary deployed on AWS.",
+    lede: "A web service that checks whether a research idea has already been published, reviews draft papers, and checks reference lists.",
     facts: [
-      {
-        term: "Live platform",
-        description: "https://noveltyaxis.com/",
-      },
-      {
-        term: "Stack",
-        description: "Rust, Axum, Python, TypeScript, Next.js, PostgreSQL, Docker, AWS",
-      },
-      {
-        term: "Architecture",
-        description: "Single native Rust binary serving embedded Next.js static export",
-      },
-      {
-        term: "Benchmark",
-        description: "TPAD: 26-item pilot benchmark for temporally held-out prior-art detection, with automatic scoring",
-      },
-      {
-        term: "Literature sources",
-        description: "arXiv, OpenAlex, Semantic Scholar, Crossref",
-      },
-      {
-        term: "Core engines",
-        description: "Prior art mapping, novelty falsification, pre-submission review, citation validation",
-      },
-      {
-        term: "Persistence",
-        description: "PostgreSQL with multi-user workspace isolation and SaaS billing",
-      },
+      { term: "Stack", description: "Rust, Axum, Python, TypeScript, Next.js, PostgreSQL, Docker, AWS" },
+      { term: "Paper sources", description: "arXiv, OpenAlex, Semantic Scholar, Crossref" },
+      { term: "Tools", description: "Idea check, paper review, reference checker" },
     ],
     sections: [
       {
-        heading: "Background & Research Problem",
+        heading: "What it does",
         body: [
-          "Academic researchers, doctoral candidates, and R&D engineers frequently spend months developing a hypothesis only to discover late in peer review that closely related prior art already exists, or face desk rejections due to missed literature, flawed reference lists, or unsubstantiated claims. Conventional generative AI tools exacerbate these risks by hallucinating citations, inventing publication volumes, and offering falsely reassuring verdicts that fail under standard academic scrutiny.",
-          "NoveltyAxis was designed to provide checkable, evidence-backed research assessments before authors invest significant time or submit papers to peer-reviewed venues. The live platform is available at [noveltyaxis.com](https://noveltyaxis.com/), delivering verifiable research intelligence without relying on ungrounded language model intuition.",
+          "*Idea check.* Given a research idea, an agent searches the literature for the closest published work. It keeps searching until new evidence adds little, then reports what it found.",
+          "*Paper review.* Gives reviewer-style feedback on a draft paper or thesis chapter, and suggests venues grouped by SCImago quartile. Paid plans get two independent AI reviewers.",
+          "*Reference checker.* Checks each reference against Crossref, OpenAlex, and arXiv, and flags references that cannot be found or that have been retracted.",
         ],
       },
       {
-        heading: "Core Capabilities & Evidence Ledger",
+        heading: "How it is built",
         body: [
-          "The platform delivers three specialized research verification workflows: an autonomous *Idea Check* that investigates published literature, an automated pre-submission *Paper Review*, and a deterministic *Reference Checker*.",
-          "The *Idea Check* workflow formalizes raw hypotheses into structured research questions, constructs multi-hop queries across arXiv, OpenAlex, Semantic Scholar, and Crossref, and rigorously tests for overlap. Unlike standard summarizers, every claim labelled as evidence must quote a retrieved paper verbatim, and the system actively seeks to disprove the user's premise to reveal latent confounding factors and genuine research gaps.",
-          "The pre-submission *Paper Review* evaluates unpublished draft manuscripts. It extracts actionable improvements paired directly with line quotes from the draft, performs dual independent reviewer rubric scoring, and maps prospective publication venues against SCImago Journal Rank (SJR) quartiles (Q1 to unranked).",
-          "The standalone *Reference Checker* validates bibliography entries against public DOIs and registry records in Crossref, OpenAlex, and arXiv. It flags retracted papers, non-existent DOIs, and discrepant author lists deterministically without invoking language models, eliminating hallucination entirely.",
-        ],
-      },
-      {
-        heading: "Systems Engineering & Full-Stack Implementation",
-        body: [
-          "To ensure minimal hosting footprint and low operational latency, the entire backend is compiled into a single self-contained native binary written in Rust. The Rust runtime manages multi-phase asynchronous agent loops, literature rate limits, token budgets, PostgreSQL persistence, and session authentication.",
-          "The web interface is built with Next.js and TypeScript, styled with Tailwind CSS, and compiled to an optimized static export served directly by the Rust web server. This unified architecture enables seamless switching between hosted SaaS execution at [noveltyaxis.com](https://noveltyaxis.com/) and offline local CLI investigations using local model endpoints.",
-          "The backend was originally written in Python and later rewritten in Rust on Axum.",
-        ],
-      },
-      {
-        heading: "Agent Design & Evaluation",
-        body: [
-          "The investigation agent chooses its next action (search, read, verify or refine) by how much it expects to learn from it, deliberately looks for evidence against the idea, and stops once further steps add little new information.",
-          "To measure whether agents can actually recognize already-published ideas, I built *TPAD*, a benchmark that hides every paper released after a cutoff date and asks the agent to rediscover the held-out work. It ships with a 26-item pilot dataset and an automatic scoring pipeline.",
+          "Every quote the agent uses as evidence is matched word for word against the paper it comes from.",
+          "The agent, paper search, and hosted service run as a single Rust binary on AWS. The backend was first written in Python and later rewritten in Rust.",
         ],
       },
     ],
@@ -106,155 +59,97 @@ export const projects: Project[] = [
     title: "Low-cost automated ventilator",
     year: "2021",
     kind: "BE final-year project",
-    grade: "76/100",
-    repo: "",
-    cv: [
-      "Designed and prototyped a closed-loop ventilator, implementing PID control in embedded C on Arduino to regulate tidal volume and airway pressure, compensating for the non-linear response of the bag-valve actuator.",
-      "Integrated a MAX30100 pulse oximeter, MPX5010 pressure sensor and LM35 temperature sensor over I²C and analogue interfaces for real-time SpO₂, heart rate and lung pressure monitoring.",
-    ],
     summary:
-      "A closed-loop bag-valve mask ventilator with real-time airway pressure regulation and live patient waveform telemetry.",
-    lede: "An automated emergency ventilator prototyping closed-loop PID control in embedded C, with continuous airway pressure and SpO₂ telemetry on an Arduino platform.",
+      "A ventilator prototype with a closed-loop PID controller in embedded C that regulates airway pressure, with sensors for SpO₂, heart rate, and body temperature.",
+    lede: "Final-year project: a low-cost automated ventilator with real-time patient monitoring.",
     facts: [
-      { term: "Control", description: "PID loop in embedded C on Arduino" },
-      {
-        term: "Sensing",
-        description: "MAX30100 (SpO₂, heart rate), MPX5010 (differential pressure), LM35 (temperature)",
-      },
-      { term: "Interfaces", description: "I²C and analog acquisition" },
-      // { term: "Assessed", description: "76/100" },
+      { term: "Control", description: "Closed-loop PID controller in embedded C on Arduino" },
+      { term: "Sensors", description: "MAX30100 (SpO₂, heart rate), MPX5010 (pressure), LM35 (temperature)" },
+      { term: "Interfaces", description: "I²C and analogue" },
     ],
     sections: [
       {
-        heading: "Background & Objectives",
+        heading: "What I built",
         body: [
-          "Commercial ventilators in Nepal are primarily imported, costly to maintain, and difficult to service outside major tertiary hospitals. This project investigated whether core mechanical ventilation functions, specifically regulated tidal volume and pressure control, could be delivered using accessible, locally replaceable electromechanical and sensor components.",
-        ],
-      },
-      {
-        heading: "System Architecture & Control",
-        body: [
-          "The mechanical system automates compression of a standard bag-valve mask (BVM) using a motor-driven mechanical actuator. Because a pneumatic reservoir exhibits non-linear resistance over its stroke and varies with patient lung compliance, open-loop timed actuation delivers inconsistent volumes across changing airway states.",
-          "To stabilize delivery, the system implements closed-loop PID control. An MPX5010 differential pressure sensor continuously samples airway pressure to modulate actuator displacement and rate set-points. A MAX30100 sensor provides pulse oximetry (SpO₂) and heart rate over I²C, while an LM35 analog sensor measures circuit temperature. Sampling routines execute within the primary control loop to enable dynamic cycle interruption upon overpressure detection.",
-          "A companion monitoring interface parses serial telemetry to display real-time airway pressure curves, respiration rate, and patient vitals for visual inspection.",
+          "A motor-driven actuator compresses a bag-valve mask. A PID controller in embedded C on an Arduino regulates airway pressure, using readings from an MPX5010 pressure sensor.",
+          "A MAX30100 sensor measures SpO₂ and heart rate over I²C, and an LM35 sensor measures body temperature, so the patient can be monitored in real time.",
         ],
       },
     ],
   },
   {
     slug: "kathmandu-metropolitan-app",
-    title: "Kathmandu Metropolitan City digital governance platform",
+    title: "Kathmandu Metropolitan City app",
     year: "2023",
-    kind: "Civic technology",
+    kind: "Mobile app",
     summary:
-      "Official Kathmandu Metropolitan City app giving residents digital access to municipal services, with 10,000+ downloads and a 4.1 rating on Google Play.",
-    lede: "Co-developed the official Kathmandu Metropolitan City app, digitizing household-verified registration, tax and fee payment, grievance reporting and ward recommendation letters.",
+      "The official Kathmandu Metropolitan City app for municipal services, which I worked on at CellApp.",
+    lede: "The official Kathmandu Metropolitan City app, built in Flutter at CellApp, where I worked on registration, payments, complaints, and recommendation letters.",
     facts: [
-      { term: "Platform", description: "Flutter, Dart, REST APIs, payment gateway integration" },
-      { term: "Reach", description: "10,000+ downloads, 400+ reviews, 4.1 rating on Google Play" },
-      { term: "Organization", description: "SmartPalika / CellApp, Kathmandu" },
-      {
-        term: "Key modules",
-        description: "Household-number registration, tax payment, Hello Mayor / Jana Gunaso (complaints), eSifaris (signed recommendation letters)",
-      },
-      { term: "Deployment", description: "Google Play Store" },
+      { term: "Platform", description: "Flutter, Dart, REST APIs" },
+      { term: "Organization", description: "CellApp, Kathmandu" },
+      { term: "Available on", description: "Google Play" },
     ],
     demo: "https://play.google.com/store/search?q=kathmandu+metropolitan+city&c=apps&hl=en",
     demoLabel: "View on Google Play",
-    cv: [
-      "Co-developed the official Kathmandu Metropolitan City app, which gives residents digital access to municipal services and reached 10,000+ downloads, 400+ reviews and a 4.1 rating on Google Play.",
-      "Implemented registration by household number, linking resident accounts to municipal household records so only verified residents can use ward services.",
-      "Integrated payment gateways and the city's official tax-payment service, so residents can pay municipal taxes and fees in the app.",
-      "Developed \"Hello Mayor, Jana Gunaso\", a channel for citizens to file complaints with the city and track them.",
-      "Implemented eSifaris, digitally signed recommendation letters that replace in-person ward-office visits.",
-    ],
     sections: [
-      {
-        heading: "Overview",
-        body: [
-          "Built at CellApp / SmartPalika, the official Kathmandu Metropolitan City app gives residents digital access to municipal services. It has reached 10,000+ downloads, 400+ reviews and a 4.1 rating on Google Play.",
-        ],
-      },
       {
         heading: "What I built",
         body: [
-          "*Verified registration.* Residents register by household number, which links their account to the city's household records so only verified residents can use ward services.",
-          "*Payments.* Payment gateways and the city's official tax-payment service are integrated, so residents can pay municipal taxes and fees in the app.",
-          "*Hello Mayor, Jana Gunaso.* A channel for citizens to file complaints with the city and track their progress.",
-          "*eSifaris.* Digitally signed recommendation letters that replace in-person visits to the ward office.",
+          "*Registration.* Residents register by household number, which links their account to the city's household records.",
+          "*Payments.* Payment gateways and the city's tax-payment service, so residents can pay municipal taxes and fees in the app.",
+          "*Hello Mayor, Jana Gunaso.* A channel for residents to file complaints with the city and track them.",
+          "*eSifaris.* Digitally signed recommendation letters, so residents do not have to visit the ward office.",
         ],
       },
     ],
   },
   {
     slug: "nepse-forecasting",
-    title: "Forecasting NEPSE prices with LSTMs",
+    title: "Forecasting NEPSE stock prices with an LSTM",
     year: "2023",
     kind: "Machine learning",
     summary:
-      "Time-series forecasting on Nepal Stock Exchange equity data, comparing recurrent architectures against naive persistence baselines.",
-    lede: "Recurrent sequence modeling using Long Short-Term Memory (LSTM) networks applied to daily closing index data on the Nepal Stock Exchange.",
+      "A two-layer LSTM in Keras that predicts the next day's closing price of NABIL Bank shares from the previous 60 days.",
+    lede: "A Keras LSTM that predicts daily closing prices for one stock on the Nepal Stock Exchange.",
     facts: [
-      { term: "Model", description: "LSTM over windowed price history" },
-      { term: "Data", description: "NEPSE daily closing prices" },
-      { term: "Evaluated", description: "RMSE against observed trends" },
-      { term: "Tools", description: "Python, Keras, Pandas" },
+      { term: "Data", description: "NABIL Bank daily closing prices from a Kaggle NEPSE dataset" },
+      { term: "Model", description: "Two LSTM layers (50 units, dropout 0.2), 60-day input window" },
+      { term: "Tools", description: "Python, TensorFlow/Keras, pandas, scikit-learn" },
     ],
     repo: "https://github.com/bibekgyawali2/Stock-Market-Prediction-using-LSTM-NEPSE-Dataset",
     sections: [
       {
-        heading: "Market Context & Dataset",
+        heading: "What I did",
         body: [
-          "The Nepal Stock Exchange (NEPSE) is an emerging equity market characterized by low liquidity, concentrated sector capitalization, and non-stationary trading volume. Historical daily closing prices and volume metrics were compiled, normalized, and transformed into sliding lookback windows.",
-        ],
-      },
-      {
-        heading: "Model Architecture",
-        body: [
-          "An LSTM recurrent network was implemented in Python using Keras and Pandas. Input features included sequence-windowed closing prices, simple and exponential moving averages, and normalized volatility indicators. The network was trained using Mean Squared Error loss and evaluated across out-of-sample test splits.",
-        ],
-      },
-      {
-        heading: "Evaluation & Baseline Analysis",
-        body: [
-          "While the model achieved a low test Root Mean Squared Error (RMSE) that visually appeared to track market trends, benchmarking against a naive persistence baseline (predicting price(t) = price(t-1)) demonstrated that the LSTM was predominantly learning a one-step delayed identity mapping.",
-          "This analysis demonstrated that standard regression metrics on autocorrelated time series can be misleading without strict benchmark comparisons and directional change accuracy metrics.",
+          "Scaled closing prices to [0, 1] and cut them into 60-day windows, giving 1,790 training and 448 test sequences.",
+          "Trained a two-layer LSTM with mean squared error loss for 20 epochs, then plotted predicted against actual prices on the test set.",
         ],
       },
     ],
   },
   {
     slug: "fraud-detection",
-    title: "Credit card fraud detection under severe class imbalance",
+    title: "Credit card fraud detection with imbalanced data",
     year: "2023",
     kind: "Machine learning",
     summary:
-      "Classification pipeline on transaction data with <0.2% positive instances, utilizing resampling and threshold optimization.",
-    lede: "Binary classification pipeline addressing extreme class imbalance in electronic transaction fraud detection.",
+      "Logistic regression on the Kaggle credit card fraud dataset, where 0.17% of transactions are fraud, comparing class weights, undersampling, and SMOTE.",
+    lede: "Logistic regression for credit card fraud, comparing three ways to handle a dataset in which 0.17% of transactions are fraud.",
     facts: [
-      { term: "Model", description: "Logistic regression baseline" },
-      { term: "Problem", description: "Binary classification, positives well under 1%" },
-      { term: "Handling", description: "Resampling to correct class balance" },
-      { term: "Evaluated", description: "Precision, recall, AUC-ROC" },
+      { term: "Data", description: "Kaggle credit card fraud dataset (0.17% fraud)" },
+      { term: "Model", description: "Logistic regression" },
+      { term: "Evaluated by", description: "Precision, recall, area under the precision–recall curve" },
+      { term: "Serving", description: "Streamlit app and FastAPI endpoint" },
     ],
     repo: "https://github.com/bibekgyawali2/Credit-Card-Fraud-Detection-using-Logistic-Regression",
     sections: [
       {
-        heading: "Problem Formulation",
+        heading: "What I did",
         body: [
-          "In electronic credit card transaction data, legitimate transactions vastly outnumber fraudulent activity, with positive cases accounting for less than 0.2% of total events. Under this level of class skew, raw classification accuracy is uninformative, as a trivial majority-class classifier achieves >99.8% accuracy while detecting zero fraud.",
-        ],
-      },
-      {
-        heading: "Methodology & Resampling",
-        body: [
-          "A supervised classification pipeline was developed in Python using scikit-learn. Training distributions were adjusted using Synthetic Minority Over-sampling (SMOTE) and targeted undersampling strategies to improve minority class representation without degrading classifier calibration on validation sets.",
-        ],
-      },
-      {
-        heading: "Threshold Optimization & Evaluation",
-        body: [
-          "Models were evaluated using Precision-Recall Area Under the Curve (PR-AUC), F1-score, and cost-matrix analysis. Decision thresholds were tuned explicitly to balance the operational tradeoff between false positive customer verification friction and false negative fraud losses.",
+          "Split the data 80/20 with stratification, then scaled the amount and time features with a robust scaler fitted on the training set only.",
+          "Compared three ways to handle the imbalance: class weights, random undersampling, and SMOTE. All three caught 92% of fraud cases in the test set, but at low precision (4–6%). Area under the precision–recall curve was 0.76 with class weights, 0.73 with undersampling, and 0.77 with SMOTE.",
+          "Saved the class-weighted model and served it through a Streamlit app and a FastAPI endpoint.",
         ],
       },
     ],

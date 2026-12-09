@@ -8,7 +8,6 @@ import { StructuredData } from "@/components/StructuredData";
 import { identity } from "@/content/profile";
 import { createBreadcrumbSchema, createProjectSchema, site } from "@/content/site";
 import { projectBySlug, projects } from "@/content/projects";
-import { ArrowUpIcon } from "@/components/Icons";
 import { ProjectActionLink } from "@/components/ProjectActionLink";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
 
@@ -143,7 +142,7 @@ export default async function ProjectPage({ params }: Params) {
 
       <nav
         aria-label="Project navigation"
-        className="mt-16 sm:mt-20 pt-6 sm:pt-7 border-t border-rule flex justify-between items-center font-mono text-[0.8125rem] print:hidden"
+        className="mt-16 sm:mt-20 pt-6 sm:pt-7 border-t border-rule flex items-center font-mono text-[0.8125rem] print:hidden"
       >
         <Link
           href="/projects"
@@ -159,14 +158,6 @@ export default async function ProjectPage({ params }: Params) {
             All projects
           </span>
         </Link>
-        <a
-          href="#main-content"
-          className="inline-flex items-center gap-1 text-ink-faint no-underline pb-0.5 border-b border-transparent transition-colors duration-140 hover:text-accent hover:border-accent group"
-          aria-label="Back to top"
-        >
-          <span>Top</span>
-          <ArrowUpIcon className="w-3 h-3 text-icon-top shrink-0 transition-transform duration-120 group-hover:-translate-y-0.5 group-hover:text-accent" />
-        </a>
       </nav>
     </article>
   );
