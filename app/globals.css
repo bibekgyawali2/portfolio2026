@@ -1,233 +1,538 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+/*
+ * A plain academic homepage: one serif family at 15px, bold section headings
+ * over a light rule, dates on the right, ordinary bullets, compact spacing.
+ *
+ * Element defaults live in @layer base and classes in @layer components, so
+ * a Tailwind utility on an element still wins over both.
+ *
+ * Type roles (all Source Serif 4):
+ *   name        1.625rem / 600  the h1 on the homepage and page titles
+ *   section     1.0625rem / 600 bold, sentence case, light rule below (h2)
+ *   title       1em / 600       entry, publication and project titles
+ *   body        15px / 400      prose, bullets, authors and venues. Set at a
+ *                               slightly sturdier optical size ("opsz" 14) so
+ *                               thin strokes stay legible on ordinary screens.
+ *   role        1em italic      job title and degree (short lines only)
+ *   label       1em / 600       project labels inside an entry, publication groups
+ *   meta        0.875rem        dates, places, notes (muted)
+ *
+ * Spacing steps (4px base): 0.25, 0.5, 0.75, 1, 1.5, 2rem.
+ */
 
-@theme {
-  --font-sans: var(--font-sans), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-faint: var(--ink-faint);
-  --color-paper: var(--paper);
-  --color-rule: var(--rule);
-
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-subtle: var(--accent-subtle);
-  --color-accent-border: var(--accent-border);
-
-  --color-icon-location: var(--icon-location);
-  --color-icon-email: var(--icon-email);
-  --color-icon-github: var(--icon-github);
-  --color-icon-linkedin: var(--icon-linkedin);
-  --color-icon-award: var(--icon-award);
-  --color-icon-education: var(--icon-education);
-  --color-icon-research: var(--icon-research);
-  --color-icon-experience: var(--icon-experience);
-  --color-icon-projects: var(--icon-projects);
-  --color-icon-skills: var(--icon-skills);
-  --color-icon-referees: var(--icon-referees);
-  --color-icon-top: var(--icon-top);
-}
-
-:root {
-  --ink: #16130f;
-  --ink-soft: #55504a;
-  --ink-faint: #767068;
-  --paper: #ffffff;
-  --rule: #e5e5e5;
-
-  --accent: #1e56a0;
-  --accent-hover: #15417a;
-  --accent-subtle: rgba(30, 86, 160, 0.08);
-  --accent-border: rgba(30, 86, 160, 0.2);
-
-  --icon-location: var(--ink-faint);
-  --icon-email: var(--accent);
-  --icon-github: var(--ink-soft);
-  --icon-linkedin: var(--accent);
-  --icon-award: var(--accent);
-  --icon-education: var(--accent);
-  --icon-research: var(--accent);
-  --icon-experience: var(--accent);
-  --icon-projects: var(--accent);
-  --icon-skills: var(--accent);
-  --icon-referees: var(--accent);
-  --icon-top: var(--ink-faint);
-
-  --measure: 48rem;
-  --gutter: 1.5rem;
-  --col: 6.5rem;
-
+:root,
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --text: #141414;
+  --muted: #4d4d4d;
+  --link: #1a4f8b;
+  --rule: #1a1a1a;
+  --hair: #e2e2e2;
+  --selection-bg: rgba(26, 79, 139, 0.14);
+  --leading: 1.6;
   color-scheme: light;
-
-  --sans: var(--font-sans), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
-html[data-theme="dark"] {
-  --ink: #ece8e1;
-  --ink-soft: #a7a199;
-  --ink-faint: #837d75;
-  --paper: #100f0e;
-  --rule: #2a2724;
-
-  --accent: #5b9bf8;
-  --accent-hover: #7db1fa;
-  --accent-subtle: rgba(91, 155, 248, 0.12);
-  --accent-border: rgba(91, 155, 248, 0.25);
-
+:root[data-theme="dark"] {
+  --bg: #161616;
+  --text: #ececec;
+  --muted: #b8b8b8;
+  --link: #8ab4f8;
+  --rule: #cfcfcf;
+  --hair: #2e2e2e;
+  --selection-bg: rgba(138, 180, 248, 0.22);
+  /* Light text on dark reads tighter: a little more leading. */
+  --leading: 1.65;
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) {
-    --ink: #ece8e1;
-    --ink-soft: #a7a199;
-    --ink-faint: #837d75;
-    --paper: #100f0e;
-    --rule: #2a2724;
-
-    --accent: #5b9bf8;
-    --accent-hover: #7db1fa;
-    --accent-subtle: rgba(91, 155, 248, 0.12);
-    --accent-border: rgba(91, 155, 248, 0.25);
-
-    color-scheme: dark;
-  }
+:root {
+  /* Reading column: about 85 characters of body text per line. */
+  --column: 40rem;
+  --gutter: 1.5rem;
 }
 
-@media (max-width: 34rem) {
-  :root {
-    --gutter: 1.25rem;
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule) var(--paper);
-}
-
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--paper);
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--rule);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--ink-faint);
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.62;
-  letter-spacing: -0.011em;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  caret-color: var(--accent);
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-/* Element defaults live in the base layer so Tailwind utilities on a
-   component always win. Unlayered rules here would silently override them. */
 @layer base {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--sans);
-    color: var(--ink);
-    text-wrap: balance;
-    letter-spacing: -0.022em;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--hair) var(--bg);
+    accent-color: var(--link);
   }
 
-  code,
-  kbd,
-  samp,
-  pre {
-    font-family: var(--mono);
-    font-feature-settings: "liga" 0, "zero" 1;
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+    font-size: 0.9375rem;
+    line-height: var(--leading);
+    font-variation-settings: "opsz" 14;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  p {
-    margin: 0 0 0.75rem;
+  p,
+  li {
     text-wrap: pretty;
   }
 
-  p:last-child {
-    margin-bottom: 0;
+  ::selection {
+    background: var(--selection-bg);
   }
 
-  em {
+  a {
+    color: var(--link);
+    text-decoration: none;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  address {
+    font-style: normal;
+  }
+}
+
+@layer components {
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .topbar-inner {
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0.75rem var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav {
+    list-style: none;
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .nav a {
+    color: var(--muted);
+  }
+
+  .nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--hair);
+    border-radius: 4px;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--muted);
+  }
+
+  .theme-toggle .when-dark,
+  :root[data-theme="dark"] .theme-toggle .when-light {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .theme-toggle .when-dark {
+    display: inline;
+  }
+
+  /* ---------- Page and section rhythm ---------- */
+  .page {
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 2.5rem var(--gutter) 2rem;
+  }
+
+  /* More space above a heading than below it. */
+  .page section + section {
+    margin-top: 2.25rem;
+  }
+
+  /* Headings return to automatic optical sizing for finer display forms. */
+  .page h1,
+  .page h2 {
+    font-variation-settings: normal;
+    font-optical-sizing: auto;
+  }
+
+  .page h1 {
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .page h2 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    border-bottom: 1px solid var(--hair);
+    padding-bottom: 0.25rem;
+    margin: 0 0 0.75rem;
+  }
+
+  /* Item titles that are h2 on pages whose h1 is the list's name. */
+  .page h2.title {
+    font-size: inherit;
+    line-height: inherit;
+    font-variant-caps: normal;
+    letter-spacing: normal;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .page h3,
+  .page h4 {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+  }
+
+  /* Zero specificity, so a class's own margin always wins. */
+  :where(.page) p {
+    margin: 0;
+  }
+
+  /* ---------- Shared roles ---------- */
+  .title {
+    font-weight: 600;
+  }
+
+  /* Linked titles keep the text colour; a faint underline shows they link. */
+  .title a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--hair);
+    text-decoration-thickness: 1px;
+  }
+
+  .title a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .role {
     font-style: italic;
   }
-}
 
-@layer base {
-  a {
-    color: inherit;
-    text-decoration: none;
-    text-underline-offset: 0.2em;
-    transition: color 120ms linear, text-decoration-color 120ms linear;
+  .meta,
+  .date {
+    color: var(--muted);
+    font-size: 0.875rem;
   }
-}
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
+  .date {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
 
-::selection {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-  color: inherit;
-}
+  .label {
+    font-weight: 600;
+  }
 
-/* Ensure tabular alignment for numbers, dates, and terms */
-time,
-dt,
-.tabular {
-  font-variant-numeric: tabular-nums;
+  /* ---------- Profile ---------- */
+  .intro .links {
+    margin-top: 0.25rem;
+  }
+
+  .intro .meta {
+    margin-top: 0.25rem;
+  }
+
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    row-gap: 0.25rem;
+  }
+
+  .links li + li::before {
+    content: "·";
+    color: var(--muted);
+    margin: 0 0.5rem;
+  }
+
+  /* Email on its own line on phones, so a wrapped row never starts with a dot. */
+  @media (max-width: 560px) {
+    .intro .links li:first-child {
+      flex-basis: 100%;
+    }
+
+    .intro .links li:nth-child(2)::before {
+      content: none;
+    }
+  }
+
+  .bio {
+    margin-top: 1rem;
+  }
+
+  .bio p + p {
+    margin-top: 0.6rem;
+  }
+
+  /* ---------- Bulleted lists: interests, publications, honors ---------- */
+  .bullets {
+    list-style: disc;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .bullets > li::marker {
+    color: var(--muted);
+  }
+
+  .bullets > li + li {
+    margin-top: 0.35rem;
+  }
+
+  /* ---------- Publications ---------- */
+  .pub-group + .pub-group {
+    margin-top: 1rem;
+  }
+
+  .pub-group > .label {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .pubs > li + li {
+    margin-top: 0.9rem;
+  }
+
+  .pub cite {
+    font-style: normal;
+  }
+
+  .pub .note {
+    margin-top: 0.125rem;
+  }
+
+  /* ---------- Entries: education, experience, projects, honors ---------- */
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .entries > li + li {
+    margin-top: 1.5rem;
+  }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .entry-head > :first-child {
+    min-width: 0;
+  }
+
+  .entry .label {
+    margin-top: 0.5rem;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Ordinary round bullets. */
+  .dash {
+    list-style: disc;
+    margin: 0.25rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .dash > li::marker {
+    color: var(--muted);
+  }
+
+  .entry .label + .dash {
+    margin-top: 0.125rem;
+  }
+
+  .dash > li + li {
+    margin-top: 0.3rem;
+  }
+
+  .more {
+    margin-top: 0.75rem;
+  }
+
+  /* ---------- Project pages ---------- */
+  .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+  }
+
+  .facts dt {
+    font-weight: 600;
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .back {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+
+  .lede {
+    margin-top: 0.75rem;
+  }
+
+  .page-head .links {
+    margin-top: 0.75rem;
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    border-top: 1px solid var(--hair);
+    padding-top: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  /* ---------- Narrow screens ---------- */
+  @media (max-width: 680px) {
+    .nav {
+      display: none;
+    }
+
+    .topbar-inner {
+      position: relative;
+    }
+
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      width: 2.5rem;
+      height: 2.25rem;
+      padding: 0 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--hair);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 2px;
+      background: var(--text);
+      border-radius: 1px;
+    }
+
+    .nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: calc(100% + 0.25rem);
+      left: var(--gutter);
+      min-width: 12rem;
+      padding: 0.25rem 0;
+      background: var(--bg);
+      border: 1px solid var(--hair);
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      font-size: 1rem;
+    }
+
+    .nav.open a {
+      display: block;
+      padding: 0.6rem 1rem;
+      color: var(--text);
+    }
+  }
+
+  @media (max-width: 560px) {
+    :root {
+      --gutter: 1.25rem;
+    }
+
+    .page {
+      padding-top: 2rem;
+    }
+
+    .page h1 {
+      font-size: 1.5rem;
+    }
+
+    .entry-head {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .facts {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .facts dd + dt {
+      margin-top: 0.5rem;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
 
@@ -238,39 +543,19 @@ dt,
 }
 
 @media print {
-  :root {
-    --ink: #000;
-    --ink-soft: #222;
-    --ink-faint: #555;
-    --paper: #fff;
-    --rule: #ccc;
+  .topbar,
+  .site-footer {
+    display: none;
   }
 
   body {
-    font-size: 10pt;
-    line-height: 1.45;
+    font-size: 10.5pt;
     background: #fff !important;
     color: #000 !important;
   }
 
-  a {
-    text-decoration: none !important;
-    color: #000 !important;
+  .page {
+    padding: 0;
+    max-width: none;
   }
-}
-/* Load-in animation for page sections (CSS only, no JS needed). */
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-.fade-in {
-  animation-name: fade-in-up;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  animation-fill-mode: both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fade-in { animation: none; }
-}
-@media print {
-  .fade-in { animation: none; }
 }

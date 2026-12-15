@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { DataList } from "@/components/DataList";
-import { ProjectBody } from "@/components/ProjectBody";
-import { PageHeader } from "@/components/PageHeader";
 import { StructuredData } from "@/components/StructuredData";
+import { emphasize } from "@/components/emphasize";
 import { identity } from "@/content/profile";
 import { createBreadcrumbSchema, createProjectSchema, site } from "@/content/site";
 import { projectBySlug, projects } from "@/content/projects";
-import { ProjectActionLink } from "@/components/ProjectActionLink";
-import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -23,19 +19,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!project) return {};
 
   const pageTitle = `${project.title} | ${identity.name}`;
-  const keywords = [
-    project.title,
-    project.kind,
-    ...project.facts.map((f) => f.description),
-    "Bibek Gyawali",
-    "Electronics Engineer",
-    "Kathmandu",
-  ];
 
   return {
     title: project.title,
     description: project.summary,
-    keywords,
+    keywords: [project.title, project.kind, ...project.facts.map((f) => f.description), identity.name],
     alternates: { canonical: `${site.url}/projects/${project.slug}` },
     openGraph: {
       type: "article",
@@ -44,7 +32,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `${site.url}/projects/${project.slug}`,
       siteName: site.name,
       locale: site.locale,
-      publishedTime: `${project.year}-01-01T00:00:00Z`,
       authors: [site.url],
       tags: [project.kind, ...project.facts.map((f) => f.description)],
     },
@@ -56,109 +43,80 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+
 export default async function ProjectPage({ params }: Params) {
   const project = projectBySlug((await params).slug);
 
   if (!project) notFound();
 
-  const projectSchema = createProjectSchema(project);
-  const breadcrumbSchema = createBreadcrumbSchema([
-    { name: "Home", url: "/" },
-    { name: "Projects", url: "/projects" },
-    { name: project.title, url: `/projects/${project.slug}` },
-  ]);
-
   const pageSchemaGraph = {
     "@context": "https://schema.org",
-    "@graph": [projectSchema, breadcrumbSchema],
+    "@graph": [
+      createProjectSchema(project),
+      createBreadcrumbSchema([
+        { name: "Home", url: "/" },
+        { name: "Projects", url: "/projects" },
+        { name: project.title, url: `/projects/${project.slug}` },
+      ]),
+    ],
   };
+
+  const links = [
+    project.demo
+      ? { href: project.demo, label: project.demoLabel || "Live site" }
+      : null,
+    project.repo ? { href: project.repo, label: "GitHub" } : null,
+  ].filter((l): l is { href: string; label: string } => l !== null);
 
   return (
     <article>
       <StructuredData data={pageSchemaGraph} />
-      <MotionFadeIn delay={0}>
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-2 font-mono text-[0.75rem] font-medium text-ink-faint list-none p-0 m-0">
-            <li>
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-1.5 no-underline hover:text-accent transition-colors duration-140 group"
-              >
-                <span
-                  className="transition-transform duration-140 group-hover:-translate-x-0.5"
-                  aria-hidden="true"
-                >
-                  ←
-                </span>
-                <span>All projects</span>
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-rule select-none">/</li>
-            <li aria-current="page" className="text-ink-soft truncate max-w-[200px] sm:max-w-none">
-              {project.title}
-            </li>
-          </ol>
-        </nav>
+      <p className="back">
+        <Link href="/projects">← All projects</Link>
+      </p>
 
-        <PageHeader
-          title={project.title}
-          meta={`${project.kind} · ${project.year}`}
-          lede={project.lede}
-        />
-      </MotionFadeIn>
+      <section className="page-head" aria-labelledby="project-heading">
+        <h1 id="project-heading">{project.title}</h1>
+        <p className="meta" style={{ marginTop: "0.5rem" }}>
+          {project.kind} · {project.period ?? project.year}
+        </p>
+        <p className="lede">{project.lede}</p>
+        {links.length ? (
+          <ul className="links" aria-label="Project links">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} {...external}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
 
-      <MotionFadeIn delay={0.06}>
-        <div className="border-t border-b border-rule py-7 mb-14">
-          <DataList items={project.facts} />
-          {project.repo || project.demo ? (
-            <div className="flex flex-wrap items-center gap-3 pt-6 mt-6 border-t border-rule/60">
-              {project.demo ? (
-                <ProjectActionLink
-                  href={project.demo}
-                  label={
-                    project.demoLabel ||
-                    (project.demo.includes("play.google.com")
-                      ? "View on Google Play"
-                      : "Live deployment")
-                  }
-                />
-              ) : null}
-              {project.repo ? (
-                <ProjectActionLink
-                  href={project.repo}
-                  label="View on GitHub"
-                />
-              ) : null}
+      <section aria-labelledby="facts-heading">
+        <h2 id="facts-heading">Details</h2>
+        <dl className="facts">
+          {project.facts.map((f) => (
+            <div key={f.term} style={{ display: "contents" }}>
+              <dt>{f.term}</dt>
+              <dd>{f.description}</dd>
             </div>
-          ) : null}
-        </div>
-      </MotionFadeIn>
+          ))}
+        </dl>
+      </section>
 
-      {project.sections.length ? (
-        <MotionFadeIn delay={0.12}>
-          <ProjectBody sections={project.sections} />
-        </MotionFadeIn>
-      ) : null}
-
-      <nav
-        aria-label="Project navigation"
-        className="mt-16 sm:mt-20 pt-6 sm:pt-7 border-t border-rule flex items-center font-mono text-[0.8125rem] print:hidden"
-      >
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-1.5 text-ink-soft no-underline transition-colors duration-140 hover:text-accent group"
-        >
-          <span
-            className="transition-transform duration-140 group-hover:-translate-x-0.5"
-            aria-hidden="true"
-          >
-            ←
-          </span>
-          <span className="group-hover:underline group-hover:underline-offset-[0.2em]">
-            All projects
-          </span>
-        </Link>
-      </nav>
+      {project.sections.map((section) => (
+        <section key={section.heading} aria-label={section.heading}>
+          <h2>{section.heading}</h2>
+          <ul className="dash">
+            {section.body.map((text) => (
+              <li key={text}>{emphasize(text)}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </article>
   );
 }

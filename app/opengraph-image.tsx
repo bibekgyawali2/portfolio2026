@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { identity } from "@/content/profile";
 
 export const dynamic = "force-static";
-export const alt = `${identity.name} | Electronics Engineer, Kathmandu`;
+export const alt = `${identity.name} | LLM Inference and High-Performance Computing`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           background: "#ffffff",
           color: "#16130f",
           padding: "72px 80px",
-          fontFamily: "sans-serif",
+          fontFamily: "serif",
         }}
       >
         <div
@@ -45,7 +45,7 @@ export default function OpengraphImage() {
               borderRadius: 999,
             }}
           >
-            Portfolio & CV
+            Academic homepage
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export default function OpengraphImage() {
               maxWidth: 980,
             }}
           >
-            Electronics and Communication Engineer
+            LLM inference and high-performance computing
           </div>
           <div
             style={{
@@ -70,7 +70,7 @@ export default function OpengraphImage() {
               maxWidth: 920,
             }}
           >
-            Embedded control systems, biomedical instrumentation, signal processing, and machine learning.
+            Software engineer at Kingsoft Tech, Kathmandu. Research on LLM request routing and DRAM refresh latency.
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export default function OpengraphImage() {
           <span>·</span>
           <span>{identity.email}</span>
           <span>·</span>
-          <span style={{ color: "#b45309" }}>bibekgyawali.com.np</span>
+          <span style={{ color: "#1a4f8b" }}>bibekgyawali.com.np</span>
         </div>
       </div>
     ),

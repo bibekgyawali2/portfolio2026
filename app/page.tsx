@@ -1,30 +1,18 @@
 import type { Metadata } from "next";
-import { DataList } from "@/components/DataList";
-import { Entry } from "@/components/Entry";
+import Link from "next/link";
+import { emphasize } from "@/components/emphasize";
 import {
-  AwardIcon,
-  BookIcon,
-  BriefcaseIcon,
-  CpuIcon,
-  ExternalLinkIcon,
-  FileTextIcon,
-  FlaskIcon,
-  GithubIcon,
-  GraduationCapIcon,
-  LinkedinIcon,
-  MailIcon,
-  MapPinIcon,
-  TerminalIcon,
-  TrophyIcon,
-} from "@/components/Icons";
-import { PageHeader } from "@/components/PageHeader";
-import { Section } from "@/components/Section";
-import { CertificationCard } from "@/components/CertificationCard";
-import { CopyEmail } from "@/components/CopyEmail";
-import { certifications, credentials, hackathons, education, experience, identity, publications, referees, researchExperience, researchInterests } from "@/content/profile";
+  awards,
+  education,
+  experience,
+  hackathons,
+  identity,
+  publicationGroups,
+  researchInterests,
+  type Listing,
+} from "@/content/profile";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
-import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
 
 export const metadata: Metadata = {
   title: site.title,
@@ -45,251 +33,217 @@ export const metadata: Metadata = {
   },
 };
 
-/** Credentials that have been filled in. Empty fields are left out entirely. */
-const record = [
-  { term: "Grade", description: credentials.gpa },
-  { term: "Scale", description: credentials.gradingScale },
-  {
-    term: "English test",
-    description: credentials.englishTest
-      ? `${credentials.englishTest} (${credentials.englishTestDate})`
-      : "",
-  },
-  {
-    term: "GRE",
-    description: credentials.gre
-      ? `${credentials.gre} (${credentials.greDate})`
-      : "",
-  },
-].filter((item) => item.description);
-
-/** Projects shown on the front page; the rest live on /projects. */
+/** Projects shown on the homepage; the rest live on /projects. */
 const featured = ["noveltyaxis"];
 const selectedProjects = projects.filter((p) => featured.includes(p.slug));
 
-const chipBase =
-  "inline-flex items-center gap-2 h-9 text-ink-soft text-[0.875rem] font-medium tracking-[-0.01em] no-underline transition-colors duration-140 hover:text-accent hover:bg-accent-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-const chip = `${chipBase} px-3.5 rounded-full border border-rule hover:border-accent-border`;
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="dash">
+      {items.map((b) => (
+        <li key={b}>{emphasize(b)}</li>
+      ))}
+    </ul>
+  );
+}
 
-const chipIcon = "w-4 h-4 shrink-0";
-
-function renderLinkIcon(label: string) {
-  const norm = label.toLowerCase();
-  if (norm.includes("github")) return <GithubIcon className={chipIcon} />;
-  if (norm.includes("linkedin")) return <LinkedinIcon className={chipIcon} />;
-  return <ExternalLinkIcon className={chipIcon} />;
+/** Bulleted rows with the year on the right (hackathons, awards). */
+function Listings({ items }: { items: Listing[] }) {
+  return (
+    <ul className="bullets">
+      {items.map((item) => (
+        <li key={item.title}>
+          <div className="entry-head">
+            <p>
+              <span className="title">{item.title}</span>, {item.detail}
+              {item.href ? (
+                <>
+                  {" "}
+                  <span className="meta">
+                    [<a href={item.href} {...external}>{item.linkLabel ?? "Link"}</a>]
+                  </span>
+                </>
+              ) : null}
+            </p>
+            <p className="date">{item.year}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default function Home() {
   return (
     <>
-      <MotionFadeIn delay={0}>
-        <PageHeader
-          display
-          title={identity.name}
-          lede={identity.summary}
-          links={
-            <div className="flex flex-col gap-3.5">
-              <ul className="m-0 p-0 list-none flex flex-wrap items-center gap-2">
-                <li className="inline-flex items-center rounded-full border border-rule transition-colors duration-140 hover:border-accent-border">
-                  <a
-                    href={`mailto:${identity.email}`}
-                    className={`${chipBase} pl-3.5 pr-2.5 rounded-l-full`}
-                  >
-                    <MailIcon className={chipIcon} />
-                    <span>{identity.email}</span>
-                  </a>
-                  <span className="w-px h-4 bg-rule" aria-hidden="true" />
-                  <span className="px-1.5">
-                    <CopyEmail email={identity.email} />
-                  </span>
-                </li>
-                {identity.links.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className={chip}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {renderLinkIcon(link.label)}
-                      <span>{link.label}</span>
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <a
-                    href={identity.cv}
-                    className={chip}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    <FileTextIcon className={chipIcon} />
-                    <span>CV</span>
-                    <span className="sr-only">(PDF, opens in a new tab)</span>
+      <section id="about" aria-labelledby="profile-heading">
+        <div className="intro">
+          <h1 id="profile-heading">{identity.name}</h1>
+          <p className="meta">{identity.location}</p>
+          <address>
+            <ul className="links" aria-label="Contact and profiles">
+              <li>
+                <a href={`mailto:${identity.email}`}>{identity.email}</a>
+              </li>
+              <li>
+                <a href={identity.cv} {...external}>
+                  CV
+                </a>
+              </li>
+              {identity.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} {...external}>
+                    {link.label}
                   </a>
                 </li>
-              </ul>
-              <div className="inline-flex items-center gap-1.5 text-[0.8125rem] text-ink-faint tracking-[-0.005em]">
-                <MapPinIcon className="w-3.5 h-3.5 shrink-0" />
-                <span>{identity.location}</span>
-              </div>
-            </div>
-          }
-        />
-      </MotionFadeIn>
-
-      <MotionFadeIn delay={0.06}>
-        <Section
-          title="Research interests"
-          icon={<CpuIcon className="w-4 h-4 text-icon-research" />}
-          className="mt-8 sm:mt-10"
-        >
-          <DataList items={researchInterests} />
-        </Section>
-      </MotionFadeIn>
-
-      <MotionFadeIn delay={0.11}>
-        <Section
-          title="Publications"
-          icon={<BookIcon className="w-4 h-4 text-icon-research" />}
-        >
-          {publications.map((pub) => (
-            <Entry
-              key={pub.title}
-              when={pub.year}
-              title={pub.title}
-              byline={pub.authors}
-              where={`${pub.venue} · ${pub.status}`}
-              whereHref={pub.href}
-              body={pub.body}
-            />
+              ))}
+            </ul>
+          </address>
+        </div>
+        <div className="bio">
+          {identity.bio.map((para) => (
+            <p key={para.slice(0, 24)}>{emphasize(para)}</p>
           ))}
-        </Section>
-      </MotionFadeIn>
+        </div>
+      </section>
 
-      <MotionFadeIn delay={0.14}>
-        <Section
-          title="Research experience"
-          icon={<FlaskIcon className="w-4 h-4 text-icon-research" />}
-        >
-          {researchExperience.map((item) => (
-            <Entry
-              key={item.role}
-              when={item.period}
-              title={item.role}
-              where={item.institution}
-              body={item.body}
-            />
+      <section id="interests" aria-labelledby="interests-heading">
+        <h2 id="interests-heading">Research Interests</h2>
+        <ul className="bullets">
+          {researchInterests.map((item) => (
+            <li key={item.term}>
+              <span className="title">{item.term}:</span> {item.description}
+            </li>
           ))}
-        </Section>
-      </MotionFadeIn>
+        </ul>
+      </section>
 
-      <MotionFadeIn delay={0.16}>
-        <Section
-          title="Education"
-          icon={<GraduationCapIcon className="w-4 h-4 text-icon-education" />}
-        >
+      <section id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        {publicationGroups.map((group) => (
+          <div key={group.label} className="pub-group">
+            <h3 className="label">{group.label}</h3>
+            <ul className="bullets pubs">
+              {group.items.map((pub) => (
+                <li key={pub.title}>
+                  <article className="pub">
+                    <h4 className="title">{pub.title}</h4>
+                    <p className="authors">{emphasize(pub.authors)}</p>
+                    <p>
+                      <cite>{pub.venue}</cite>. {emphasize(pub.status)}.
+                      {pub.preprint ? (
+                        <>
+                          {" "}
+                          <span className="meta">
+                            [<a href={pub.preprint.href} {...external}>
+                              Preprint, {pub.preprint.source}
+                            </a>]
+                          </span>
+                        </>
+                      ) : null}
+                    </p>
+                    {pub.note ? <p className="note meta">{emphasize(pub.note)}</p> : null}
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <ul className="entries">
           {education.map((item) => (
-            <Entry
-              key={item.degree}
-              when={item.period}
-              title={item.degree}
-              where={item.institution}
-              body={item.body}
-              note={item.note || undefined}
-            />
+            <li key={item.institution}>
+              <article className="entry">
+                <header className="entry-head">
+                  <h3>
+                    <span className="title">{item.institution}</span>
+                    <span className="meta">, {item.place}</span>
+                  </h3>
+                  {item.period ? <p className="date">{item.period}</p> : null}
+                </header>
+                <p className="role">{item.degree}</p>
+                <Bullets items={item.bullets} />
+              </article>
+            </li>
           ))}
+        </ul>
+      </section>
 
-          {record.length > 0 && (
-            <div className="mt-6">
-              <DataList items={record} />
-            </div>
-          )}
-        </Section>
-      </MotionFadeIn>
-
-      <MotionFadeIn delay={0.21}>
-        <Section
-          title="Work experience"
-          icon={<BriefcaseIcon className="w-4 h-4 text-icon-experience" />}
-          lede={experience.preamble || undefined}
-        >
-          {experience.roles.map((role) => (
-            <Entry
-              key={role.institution}
-              when={role.period}
-              title={role.role}
-              where={role.institution}
-              whereHref={role.institutionHref}
-              logo={role.logo}
-              body={role.body}
-              note={role.note || undefined}
-            />
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ul className="entries">
+          {experience.map((role) => (
+            <li key={role.org}>
+              <article className="entry">
+                <header className="entry-head">
+                  <h3>
+                    <span className="title">
+                      {role.orgHref ? (
+                        <a href={role.orgHref} {...external}>
+                          {role.org}
+                        </a>
+                      ) : (
+                        role.org
+                      )}
+                    </span>
+                    <span className="meta">, {role.place}</span>
+                  </h3>
+                  <p className="date">{role.period}</p>
+                </header>
+                {role.role ? <p className="role">{role.role}</p> : null}
+                {role.bullets ? <Bullets items={role.bullets} /> : null}
+                {role.groups?.map((group) => (
+                  <div key={group.label}>
+                    <h4 className="label">{group.label}</h4>
+                    <Bullets items={group.bullets} />
+                  </div>
+                ))}
+              </article>
+            </li>
           ))}
-        </Section>
-      </MotionFadeIn>
+        </ul>
+      </section>
 
-      <MotionFadeIn delay={0.26}>
-        <Section
-          title="Selected projects"
-          icon={<TerminalIcon className="w-4 h-4 text-icon-projects" />}
-          more={{ href: "/projects", label: "All projects" }}
-        >
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ul className="entries">
           {selectedProjects.map((project) => (
-            <Entry
-              key={project.slug}
-              when={project.year}
-              title={project.title}
-              href={`/projects/${project.slug}`}
-              where={
-                project.demo
-                  ? project.demo.includes("noveltyaxis.com")
-                    ? "noveltyaxis.com"
-                    : (project.demoLabel || project.demo.replace(/^https?:\/\//, "").replace(/\/$/, ""))
-                  : undefined
-              }
-              whereHref={project.demo}
-              body={[project.summary]}
-            />
+            <li key={project.slug}>
+              <article className="entry">
+                <header className="entry-head">
+                  <h3 className="title">
+                    <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                  </h3>
+                  <p className="date">{project.period ?? project.year}</p>
+                </header>
+                <p className="role">
+                  {project.facts.find((f) => f.term === "Stack")?.description ?? project.kind}
+                </p>
+                <Bullets items={[project.summary]} />
+              </article>
+            </li>
           ))}
-        </Section>
-      </MotionFadeIn>
+        </ul>
+        <p className="more meta">
+          More on the <Link href="/projects">projects page</Link>, including my final-year
+          ventilator and the Kathmandu Metropolitan City app.
+        </p>
+      </section>
 
-      <MotionFadeIn delay={0.33}>
-        <Section
-          title="Hackathons"
-          icon={<TrophyIcon className="w-4 h-4 text-icon-award" />}
-        >
-          <ul className="m-0 p-0 list-none space-y-1">
-            {hackathons.map((item) => (
-              <CertificationCard key={item.title} cert={item} />
-            ))}
-          </ul>
-        </Section>
-      </MotionFadeIn>
+      <section id="hackathons" aria-labelledby="hackathons-heading">
+        <h2 id="hackathons-heading">Hackathons</h2>
+        <Listings items={hackathons} />
+      </section>
 
-      <MotionFadeIn delay={0.36}>
-        <Section
-          title="Awards"
-          icon={<AwardIcon className="w-4 h-4 text-icon-award" />}
-        >
-          <ul className="m-0 p-0 list-none space-y-1">
-            {certifications.map((cert) => (
-              <CertificationCard key={cert.title} cert={cert} />
-            ))}
-          </ul>
-        </Section>
-      </MotionFadeIn>
-
-      {referees.length ? (
-        <MotionFadeIn delay={0.42}>
-          <Section title="Referees">
-            <DataList items={referees} />
-          </Section>
-        </MotionFadeIn>
-      ) : null}
+      <section id="awards" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Awards</h2>
+        <Listings items={awards} />
+      </section>
     </>
   );
 }

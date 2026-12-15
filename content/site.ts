@@ -1,4 +1,4 @@
-import { certifications, identity } from "./profile";
+import { identity } from "./profile";
 import type { Project } from "./projects";
 
 export const site = {
@@ -6,18 +6,17 @@ export const site = {
   url: "https://bibekgyawali.com.np",
   name: identity.name,
   /** Shown as the browser tab title on the front page, and in search results. */
-  title: `${identity.name} | LLM Inference and Memory Systems`,
+  title: `${identity.name} | LLM Inference and High-Performance Computing`,
   description:
-    "Bibek Gyawali is a software engineer in Kathmandu, Nepal, and an Electronics and Communication Engineering graduate of Tribhuvan University. His research is on LLM inference serving and memory systems.",
+    "Bibek Gyawali is a software engineer in Kathmandu, Nepal, and an Electronics and Communication Engineering graduate of Himalaya College of Engineering, Tribhuvan University. His research interests are LLM inference and high-performance computing on GPUs.",
   locale: "en_US",
   keywords: [
     "Bibek Gyawali",
     "LLM Inference",
     "Request Routing",
-    "Heterogeneous GPU Clusters",
-    "Memory Systems",
+    "GPU Clusters",
+    "High-Performance Computing",
     "DRAM Refresh",
-    "Tail Latency",
     "gem5",
     "Ramulator2",
     "Nepali Speech Recognition",
@@ -33,7 +32,7 @@ export const site = {
 
 /**
  * Structured data for Google, Bing, and AI search engines.
- * Declares Person entity with credentials, education, and social links.
+ * Declares the Person entity with education and social links.
  */
 export const personSchema = {
   "@context": "https://schema.org",
@@ -59,11 +58,10 @@ export const personSchema = {
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
-    name: "Tribhuvan University, Institute of Engineering",
-    sameAs: "https://tu.edu.np",
+    name: "Himalaya College of Engineering, Tribhuvan University",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Kathmandu",
+      addressLocality: "Lalitpur",
       addressCountry: "NP",
     },
   },
@@ -78,34 +76,17 @@ export const personSchema = {
       },
     },
   ],
-  hasCredential: certifications.map((cert) => ({
-    "@type": "EducationalOccupationalCredential",
-    name: cert.title,
-    credentialCategory: "certificate",
-    recognizedBy: {
-      "@type": "Organization",
-      name: cert.issuer,
-    },
-    ...(cert.href ? { url: cert.href } : {}),
-  })),
   knowsAbout: [
     "LLM Inference",
     "Request Routing",
-    "Memory Systems",
-    "DRAM",
-    "Computer Architecture",
+    "High-Performance Computing",
     "gem5",
-    "Electronics and Communication Engineering",
-    "Embedded Systems",
-    "PID Control",
+    "Ramulator2",
     "Rust",
     "Python",
     "Django",
   ],
-  sameAs: [
-    ...identity.links.map((link) => link.href),
-    "https://www.coursera.org/account/accomplishments/verify/ENQCHQ9R2U39",
-  ],
+  sameAs: identity.links.map((link) => link.href),
 };
 
 /** WebSite schema for search engine identification */
@@ -147,7 +128,7 @@ export const profilePageSchema = {
     height: "630",
   },
   dateCreated: "2024-01-01",
-  dateModified: "2026-12-09",
+  dateModified: "2026-12-15",
 };
 
 /** Combined Schema.org @graph for Root Layout */

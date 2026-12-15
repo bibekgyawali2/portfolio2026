@@ -1,13 +1,13 @@
 # bibekgyawali - portfolio
 
 A small static site built with Next.js (App Router), exported to plain HTML.
-Four pages, no client-side JavaScript beyond the nav and theme toggle.
+No client-side JavaScript beyond the menu and theme toggle.
 
 ## Pages
 
 | Route | What it is |
 | --- | --- |
-| `/` | Portfolio and Curriculum Vitae |
+| `/` | Academic homepage |
 | `/projects` | Project index |
 | `/projects/[slug]` | Individual project write-ups and documentation |
 
@@ -15,35 +15,30 @@ Four pages, no client-side JavaScript beyond the nav and theme toggle.
 
 Content is data, kept apart from presentation:
 
-- [`content/profile.ts`](content/profile.ts): identity, nav, credentials,
-  education, coursework, thesis, experience, skills
+- [`content/profile.ts`](content/profile.ts): identity and bio, nav, research
+  interests, publications, experience, education, hackathons, awards
 - [`content/projects.ts`](content/projects.ts): one entry per project; adding one
   creates its page at `/projects/<slug>` automatically
 
-`*asterisks*` inside content strings render as italics.
+`*asterisks*` inside content strings render bold; `[label](url)` renders a link.
 
 ## Components
 
 | Component | Purpose |
 | --- | --- |
-| `Page` | Shell: nav, main, footer |
-| `Nav` | Site nav with current-page state, plus the theme toggle |
-| `Lede` | Home display line, intro, "now" |
-| `PageHeader` | Title, metadata and lede on interior pages |
-| `ProjectList` | The work index rows |
-| `ProjectBody` | Prose sections of a project page |
-| `Section` | Titled section with optional lede and trailing link |
-| `Entry` | Date column + title, affiliation, bullets |
-| `DataList` | Two-column term/description list |
-| `Icons` | Minimalist SVG vector icons for contact links |
+| `Page` | Shell: top bar, main, footer |
+| `Nav` | Sticky top bar with section links (a menu on phones) and the theme toggle |
 | `ThemeToggle` | Light/dark switch; light is the default |
+| `SiteFooter` | One "Contact:" line |
+| `emphasize` | Renders bold and links in content strings |
+| `StructuredData` | JSON-LD script tag |
 
 ## Design
 
-One column, hairline rules, system font stack, subtle vector icons.
-Light by default regardless of OS setting; the choice persists in
-`localStorage` and is re-applied before first paint. Nav and footer are hidden
-when printing so `/cv` prints clean, with URLs expanded.
+A plain academic one-page homepage: Source Serif 4 at 15px, one column (40rem),
+bold section headings over a light rule, dates on the right, round bullets. Light by
+default; a chosen dark theme persists in `localStorage` and is re-applied
+before first paint. The top bar and footer are hidden when printing.
 
 ## SEO
 

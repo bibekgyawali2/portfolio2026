@@ -1,29 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Source_Serif_4 } from "next/font/google";
 import { Page } from "@/components/Page";
 import { StructuredData } from "@/components/StructuredData";
 import { identity } from "@/content/profile";
 import { rootSchemaGraph, site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-sans",
+const serif = Source_Serif_4({
+  variable: "--font-serif",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#100f0e" },
-  ],
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -41,7 +34,7 @@ export const metadata: Metadata = {
   creator: identity.name,
   publisher: identity.name,
   category: "technology",
-  classification: "Engineering Portfolio & Academic CV",
+  classification: "Academic homepage",
   formatDetection: {
     email: false,
     address: false,
@@ -64,7 +57,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: `${identity.name} | Electronics Engineer, Kathmandu`,
+        alt: `${identity.name} | LLM Inference and High-Performance Computing`,
         type: "image/png",
       },
     ],
@@ -93,8 +86,8 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-// Applies stored theme or defaults to device preference before first paint.
-const restoreTheme = `try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t?t:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}`;
+// Light by default; re-applies a stored choice of dark before first paint.
+const restoreTheme = `try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#161616")}}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -104,7 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={serif.variable}
       suppressHydrationWarning
     >
       <body>

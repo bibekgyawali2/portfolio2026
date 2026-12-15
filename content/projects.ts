@@ -13,6 +13,8 @@ export type Project = {
   /** Opening line on the project's own page. */
   lede: string;
   facts: { term: string; description: string }[];
+  /** Shown on the homepage and project index, e.g. "September 2026 – Present". */
+  period?: string;
   repo?: string;
   /** Optional link to a running deployment or app store. */
   demo?: string;
@@ -25,11 +27,12 @@ export const projects: Project[] = [
     slug: "noveltyaxis",
     title: "NoveltyAxis",
     year: "2026",
+    period: "September 2026 – Present",
     kind: "Research tool",
     demo: "https://noveltyaxis.com/",
     demoLabel: "noveltyaxis.com",
     summary:
-      "An AI agent that checks a research idea's novelty, searching until new evidence adds little. The agent, paper search, and hosted service run as a single Rust binary deployed on AWS.",
+      "Built an AI agent that tests whether a research idea is new, weighing each step’s gain and cost.",
     lede: "A web service that checks whether a research idea has already been published, reviews draft papers, and checks reference lists.",
     facts: [
       { term: "Stack", description: "Rust, Axum, Python, TypeScript, Next.js, PostgreSQL, Docker, AWS" },
@@ -40,16 +43,16 @@ export const projects: Project[] = [
       {
         heading: "What it does",
         body: [
-          "*Idea check.* Given a research idea, an agent searches the literature for the closest published work. It keeps searching until new evidence adds little, then reports what it found.",
-          "*Paper review.* Gives reviewer-style feedback on a draft paper or thesis chapter, and suggests venues grouped by SCImago quartile. Paid plans get two independent AI reviewers.",
+          "*Idea check.* Given a research idea, an agent searches the literature for the closest published work and reports what it found. Before each step, it weighs the step’s expected gain against its cost.",
+          "*Paper review.* Gives reviewer-style feedback on a draft paper or thesis chapter, and suggests venues grouped by SCImago quartile.",
           "*Reference checker.* Checks each reference against Crossref, OpenAlex, and arXiv, and flags references that cannot be found or that have been retracted.",
         ],
       },
       {
         heading: "How it is built",
         body: [
-          "Every quote the agent uses as evidence is matched word for word against the paper it comes from.",
-          "The agent, paper search, and hosted service run as a single Rust binary on AWS. The backend was first written in Python and later rewritten in Rust.",
+          "Every quote the agent uses as evidence is checked word for word against the stored abstract or full text of the paper before the claim is accepted.",
+          "One Rust program runs the agent, the paper searches, and the web service, deployed on AWS. The backend was first written in Python and later rewritten in Rust.",
         ],
       },
     ],
@@ -83,21 +86,21 @@ export const projects: Project[] = [
     year: "2023",
     kind: "Mobile app",
     summary:
-      "The official Kathmandu Metropolitan City app for municipal services, which I worked on at CellApp.",
+      "The official Kathmandu Metropolitan City app for municipal services, which I co-developed at CellApp.",
     lede: "The official Kathmandu Metropolitan City app, built in Flutter at CellApp, where I worked on registration, payments, complaints, and recommendation letters.",
     facts: [
       { term: "Platform", description: "Flutter, Dart, REST APIs" },
       { term: "Organization", description: "CellApp, Kathmandu" },
       { term: "Available on", description: "Google Play" },
     ],
-    demo: "https://play.google.com/store/search?q=kathmandu+metropolitan+city&c=apps&hl=en",
+    demo: "https://play.google.com/store/apps/details?id=co.cellapp.smartpalika.kathmandumetropolitancity",
     demoLabel: "View on Google Play",
     sections: [
       {
-        heading: "What I built",
+        heading: "What I worked on",
         body: [
-          "*Registration.* Residents register by household number, which links their account to the city's household records.",
-          "*Payments.* Payment gateways and the city's tax-payment service, so residents can pay municipal taxes and fees in the app.",
+          "*Registration.* Residents register by household number, which links their account to the city’s household records.",
+          "*Payments.* Payment gateways and the city’s tax-payment service, so residents can pay municipal taxes and fees in the app.",
           "*Hello Mayor, Jana Gunaso.* A channel for residents to file complaints with the city and track them.",
           "*eSifaris.* Digitally signed recommendation letters, so residents do not have to visit the ward office.",
         ],
@@ -110,7 +113,7 @@ export const projects: Project[] = [
     year: "2023",
     kind: "Machine learning",
     summary:
-      "A two-layer LSTM in Keras that predicts the next day's closing price of NABIL Bank shares from the previous 60 days.",
+      "A two-layer LSTM in Keras that predicts the next day’s closing price of NABIL Bank shares from the previous 60 days.",
     lede: "A Keras LSTM that predicts daily closing prices for one stock on the Nepal Stock Exchange.",
     facts: [
       { term: "Data", description: "NABIL Bank daily closing prices from a Kaggle NEPSE dataset" },
