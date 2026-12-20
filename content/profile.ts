@@ -96,6 +96,13 @@ const conferencePapers: Publication[] = [
 
 const underReview: Publication[] = [
   {
+    title:
+      "Quantize, Don’t Evict: Memory-Matched KV Cache Compression and Fused 4-Bit Decoding on a Small GPU",
+    authors: "Saurav Katwal, *Bibek Gyawali*, Nutan Gyawali, Prawesh Poudel, Sudin Shrestha",
+    venue: "IATMSI 2027",
+    status: "Under review",
+  },
+  {
     title: "Racing Versus Routing for Hiding DRAM Refresh Stalls with Cross-Channel Replicas",
     authors: "Saurav Katwal, *Bibek Gyawali*, Sangam Parajuli, Sudin Shrestha",
     venue: "Integration, the VLSI Journal",
