@@ -278,6 +278,39 @@
   }
 
   /* ---------- Profile ---------- */
+  /* Photo on the right, beside the name and bio. */
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.5rem;
+    grid-template-areas: "intro photo" "bio photo";
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
+  }
+
+  .profile .intro {
+    grid-area: intro;
+  }
+
+  .profile .bio {
+    grid-area: bio;
+  }
+
+  .profile .photo {
+    grid-area: photo;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  /* On phones the photo sits beside the name and the bio runs full width. */
+  @media (max-width: 560px) {
+    .profile {
+      grid-template-columns: minmax(0, 1fr) 6rem;
+      grid-template-areas: "intro photo" "bio bio";
+      column-gap: 1rem;
+    }
+  }
+
   .intro .links {
     margin-top: 0.25rem;
   }

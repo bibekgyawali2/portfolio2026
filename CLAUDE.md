@@ -39,8 +39,8 @@ One page with anchor links in a sticky top bar (Profile, Publications,
 Education, Experience, Projects, Hackathons):
 
 Profile (name, location, email · CV · GitHub · LinkedIn, then a short
-one-paragraph bio, condensed at the user's request on 2026-12-15;
-no photo yet, the user will add one later) →
+one-paragraph bio, condensed at the user's request on 2026-12-15; headshot
+`public/bibek-gyawali.jpg` on the right, added 2026-12-20) →
 Research Interests → Publications (grouped as in the CV: Journal articles,
 Conference papers, Under review) → Education → Experience → Projects →
 Hackathons → Awards.

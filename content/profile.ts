@@ -10,6 +10,8 @@ export const identity = {
   email: "gyawali.b@outlook.com",
   /** PDF served from public/. Rebuild from ../CV and copy over when it changes. */
   cv: "/Bibek_Gyawali_CV.pdf",
+  /** Head-and-shoulders crop, 4:5, served from public/. */
+  photo: { src: "/bibek-gyawali.jpg", width: 480, height: 600 },
   links: [
     { label: "GitHub", href: "https://github.com/bibekgyawali2" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bibek-gyawali/" },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { emphasize } from "@/components/emphasize";
 import {
@@ -78,7 +79,7 @@ function Listings({ items }: { items: Listing[] }) {
 export default function Home() {
   return (
     <>
-      <section id="about" aria-labelledby="profile-heading">
+      <section id="about" className="profile" aria-labelledby="profile-heading">
         <div className="intro">
           <h1 id="profile-heading">{identity.name}</h1>
           <p className="meta">{identity.location}</p>
@@ -102,6 +103,14 @@ export default function Home() {
             </ul>
           </address>
         </div>
+        <Image
+          className="photo"
+          src={identity.photo.src}
+          alt={`Portrait of ${identity.name}`}
+          width={identity.photo.width}
+          height={identity.photo.height}
+          loading="eager"
+        />
         <div className="bio">
           {identity.bio.map((para) => (
             <p key={para.slice(0, 24)}>{emphasize(para)}</p>
